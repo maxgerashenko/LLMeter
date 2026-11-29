@@ -13,7 +13,19 @@ Four findings matter for LLMeter:
 - **The business turned an operating profit in Q2 2026** ($974 million), while the reported net loss of $80.7 billion for the half year is almost entirely accounting for the rising value of convertible notes.
 - **The commitments are far larger than the business.** The parts the filing discloses add up to about $853 billion of committed spend, almost all compute, against revenue running at about $68 billion a year (both derived; see below).
 
-The filing has two limits. This first version leaves several numbers blank, including third-quarter revenue and the total commitment figure. An amended filing (S-1/A) reportedly fills them in; LLMeter has not read it.
+The filing has two limits. This first version leaves several numbers blank, including third-quarter revenue and the total commitment figure. The amended filing (S-1/A, 2026-11-02) fills them in; LLMeter has read it only through secondary summaries (see the update below).
+
+## Update: amended filing, 2026-11-02
+
+Amendment No. 1 ([EDGAR](https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm)) fills in the blanks. LLMeter read it through [StockAnalysis](https://stockanalysis.com/news/anthropic-third-quarter-revenue-17-billion-ipo-filing/) and a [sec-api analysis](https://sec-api.io/insights/anthropic-ant-s-1-and-s-1-a-ipo-filings-analysis-q3-2026-revenue-17-0bn-and-895bn-compute-commitments), not the filing itself. Data: [data/anthropic-s1a-2026-11-02.csv](../data/anthropic-s1a-2026-11-02.csv).
+
+- Q3 2026 revenue is $16.96 billion (LLMeter's derived $16.9 billion was close). Operating loss was $567 million, against income of $974 million in Q2.
+- Compute and infrastructure expense was $9.86 billion, about 58% of revenue, so the Q2 ratio of 48% did not hold; $5.0 billion of it was short-term compute.
+- Total committed spend is about $895.4 billion (LLMeter's sum: $853 billion). About $69.8 billion falls due within 12 months.
+- Net loss was $23.3 billion, mostly a $21.9 billion change in the value of convertible notes.
+- Offering price, share count and proceeds are still blank.
+
+The sections below keep the original filing's numbers.
 
 ## What was read, and how
 
@@ -161,7 +173,7 @@ These are interpretations, with a confidence level for each.
 
 **The cost of the frontier is the training cycle, not serving. Confidence: medium.** The split in Note 8 is the company's own allocation and is a lower bound, and "compute outside cost of revenue" also covers internal use and free users, so it is not a pure training figure. Still, the shape is clear: serving is the small part.
 
-**Progress is being bought forward on a very large scale. Confidence: medium.** About $853 billion of commitments, most of them payable whether or not the capacity is used, is roughly twelve and a half years of revenue at the third-quarter rate. The sum is LLMeter's own addition of the disclosed parts. The filing's blank total could differ, and press reports of the amended filing put it near $895 billion ([DCD](https://www.datacenterdynamics.com/en/news/anthropic-s-1-update-reveals-8954bn-in-cloud-and-data-center-commitments/), not verified by LLMeter).
+**Progress is being bought forward on a very large scale. Confidence: medium.** About $853 billion of commitments, most of them payable whether or not the capacity is used, is roughly twelve and a half years of revenue at the third-quarter rate. The sum is LLMeter's own addition of the disclosed parts. The filing's blank total could differ, and the amended filing reports about $895.4 billion (see the update below).
 
 **Hardware is diversifying away from a single vendor. Confidence: high.** The largest single commitments are for Google TPUs through Broadcom and Google, with Trainium, NVIDIA and AMD alongside. For LLMeter's hardware tracking, that means price and performance across four chip families now matter for one frontier lab.
 
@@ -170,7 +182,7 @@ These are interpretations, with a confidence level for each.
 ## Missing data
 
 - **Third-quarter 2026 revenue**, run-rate revenue, the total commitment figure, the commitment schedule by year, and all offering terms are blank in this filing.
-- **The amended filing (S-1/A)** has not been read. It should replace the derived third-quarter and commitment figures here with reported ones.
+- **The amended filing (S-1/A)** has been read only through secondary summaries, not on EDGAR. Check its figures against the filing.
 - **Training against inference compute** is not disclosed directly. The Note 8 split is the closest available.
 - **No physical quantities**: the filing gives dollars, not gigawatts, chip counts or tokens served.
 - **No model sizes, training data volumes or training run costs.** The filing says only that large training runs last "weeks or months" and that it once delayed pre-training a new base model by more than a month for security work (pp. 28 and 51).
