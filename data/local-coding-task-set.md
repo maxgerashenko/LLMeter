@@ -158,5 +158,5 @@ LM Studio 0.4.28. Scores and speeds are in `local-runtime-results.csv`; the load
 
 - Qwen3-Coder 30B A3B GGUF with the Qwen2.5 3B draft (M18D3), thinking off, 4 requests, context 209,715: score 55.7 (148 of 276 tests), 32.4 tokens per second per request. Without a draft (M18) the score is 53.9 (127 tests, 33.1 tokens per second); with the 0.5B draft (M18D) it is 51.0 (120 tests, 32.3). The draft gives no speed gain at 4 requests. This is one run per setup, so a gap of this size may be noise.
 - Qwen3.8 27B Ternary Bonsai 2 DFlash2 (M22, MLX) did not load in the runner: `Model type prism_hadamard_qwen35 not supported`. The DFlash2 Q4_K_M file from naklitechie is a draft model that `lms ls` does not list, so M22D was not run.
-- Qwen3.8 Flash Next Ternary K50 (M23) was not run: its download was incomplete and `lms ls` does not list it.
+- Qwen3.8 Flash Next Ternary K50 (M23, architecture `qwen4_exp`, 35.8 GB) did not load, at context 209,715 or 4,096: the MLX backend raised a `ValueError` for missing `ple_embedding.ngram_embedding` bias parameters.
 
