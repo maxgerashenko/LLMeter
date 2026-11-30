@@ -1,6 +1,6 @@
 # Local runtime coding test: quick standard suite
 
-Status: run rules v0.4, written 2026-11-18 (v0.4: 15-minute wall time for thinking-on runs, streamed replies, context at 80% of the maximum). The tasks themselves are in a separate, frozen folder: [tasks/local-coding-v1](../tasks/local-coding-v1/README.md) (suite version 1.0.0, with starter files, hidden tests, reference solutions and a grader). First runs: 2026-11-18 (TensorFold: M01 and M02, thinking off and on; LM Studio: M02, M07, M08, M09 and M10). Second round: 2026-11-24 (LM Studio only: GGUF builds, draft models, and five more models; see "Runs of 2026-11-24" below). Runs are made with `scripts/run_local_suite.py`. Results go to `data/local-runtime-results.csv` (one file for all runs, one row per task, a date on every row; the site's Runs page reads it); models to test are in [local-test-models.csv](local-test-models.csv).
+Status: run rules v0.4, written 2026-11-18 (v0.4: 15-minute wall time for thinking-on runs, streamed replies, context at 80% of the maximum). The tasks themselves are in a separate, frozen folder: [tasks/local-coding-v1](../tasks/local-coding-v1/README.md) (suite version 1.0.0, with starter files, hidden tests, reference solutions and a grader). First runs: 2026-11-18 (TensorFold: M01 and M02, thinking off and on; LM Studio: M02, M07, M08, M09 and M10). Second round: 2026-11-24 (LM Studio only: GGUF builds, draft models, and five more models; see "Runs of 2026-11-24" below). Third round: 2026-11-29 (see "Runs of 2026-11-29" below). Runs are made with `scripts/run_local_suite.py`. Results go to `data/local-runtime-results.csv` (one file for all runs, one row per task, a date on every row; the site's Runs page reads it); models to test are in [local-test-models.csv](local-test-models.csv).
 
 ## Scope
 
@@ -151,3 +151,12 @@ Memory warning: the KV cache grows with context and with parallel slots. A large
 - Download Nemotron 3.5 Lightning in LM Studio so M01 runs in both runtimes.
 - Add TensorFold (version 1.2.0 engine) to `RESOURCES.md` with a source link; there is no public link yet.
 - Confirm that LM Studio and TensorFold weights are byte-identical for M02 (compare file hashes).
+
+## Runs of 2026-11-29
+
+LM Studio 0.4.28. Scores and speeds are in `local-runtime-results.csv`; the load setup of each model is in the notes of `local-test-models.csv`.
+
+- Qwen3-Coder 30B A3B GGUF with the Qwen2.5 3B draft (M18D3), thinking off, 4 requests, context 209,715: score 55.7 (148 of 276 tests), 32.4 tokens per second per request. Without a draft (M18) the score is 53.9 (127 tests, 33.1 tokens per second); with the 0.5B draft (M18D) it is 51.0 (120 tests, 32.3). The draft gives no speed gain at 4 requests. This is one run per setup, so a gap of this size may be noise.
+- Qwen3.8 27B Ternary Bonsai 2 DFlash2 (M22, MLX) did not load in the runner: `Model type prism_hadamard_qwen35 not supported`. The DFlash2 Q4_K_M file from naklitechie is a draft model that `lms ls` does not list, so M22D was not run.
+- Qwen3.8 Flash Next Ternary K50 (M23, architecture `qwen4_exp`, 35.8 GB) did not load, at context 209,715 or 4,096: the MLX backend raised a `ValueError` for missing `ple_embedding.ngram_embedding` bias parameters.
+
