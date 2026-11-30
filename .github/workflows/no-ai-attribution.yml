@@ -1,0 +1,60 @@
+# Fails a pull request that carries tool/AI attribution in its title, body,
+# branch name, comments, reviews, commit messages or commit authors.
+# The rule is "No tool attribution" in AGENTS.md. Model names in data files are
+# fine: only PR metadata and commit messages are inspected, never file content.
+#
+# Required status check name: "No AI attribution" (the job name below).
+# Comments: a comment added or edited later re-runs the check from the default
+# branch and sets the "No AI attribution / comments" status on the PR head.
+name: No AI attribution
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  issue_comment:
+    types: [created, edited]
+  pull_request_review:
+    types: [submitted, edited]
+  pull_request_review_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  no-ai-attribution:
+    name: No AI attribution
+    # issue_comment also fires for plain issues; only run for PRs.
+    if: github.event_name != 'issue_comment' || github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # pull_request: the PR's own copy of the script (so changes to it are tested).
+          # Comment events: the default branch copy, never code from a PR.
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.event.repository.default_branch }}
+
+      - name: Check title, body, branch, comments and commits
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+        run: python3 scripts/check-no-ai-attribution.py "$REPO" "$PR"
+
+      - name: Report on the PR head when triggered by a comment
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+          RESULT: ${{ steps.check.outcome }}
+        run: |
+          sha=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
+          state=success; [ "$RESULT" = success ] || state=failure
+          gh api -X POST "repos/$REPO/statuses/$sha" \
+            -f state="$state" -f context="No AI attribution / comments" \
+            -f description="Comments checked for tool attribution" \
+            -f target_url="$GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID"
