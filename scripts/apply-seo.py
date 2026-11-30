@@ -7,33 +7,39 @@ import os
 DEFAULT_BASE="https://maxgerashenko.github.io/LLMeter/"
 BASE=("https://"+open("docs/CNAME").read().strip()+"/") if os.path.exists("docs/CNAME") else DEFAULT_BASE
 pages={"index.html":"","cloud.html":"cloud.html","cloud-rack.html":"cloud-rack.html","rack.html":"rack.html","fit.html":"fit.html","runs.html":"runs.html","research.html":"research.html","techniques.html":"techniques.html","horizon.html":"horizon.html","jobs.html":"jobs.html","finance.html":"finance.html","ipo.html":"ipo.html","economy.html":"economy.html","sources.html":"sources.html"}
-h1={"index.html":"Best local AI model per tier for long coding tasks","cloud.html":"AI models ranked by Intelligence Index","cloud-rack.html":"AI scaling: cloud racks, agents served and price","rack.html":"Local AI speed on Mac and DGX Spark racks","fit.html":"Which local AI models fit which hardware","runs.html":"Local model runs on the LLMeter coding suite","research.html":"Local AI build choices ranked by measured effect","techniques.html":"LLM techniques ranked by measured effect on speed and quality","jobs.html":"Trillion-dollar companies ranked by jobs per dollar of market value","finance.html":"AI finance: Anthropic S-1 compute spend and commitments","ipo.html":"Anthropic IPO: who holds the shares and when they can sell","economy.html":"AI economy: impact on GDP and software"}
+h1={"index.html":"Best local AI model per tier for long coding tasks","cloud.html":"AI models ranked by Intelligence Index","cloud-rack.html":"AI scaling: cloud racks, agents served and price","rack.html":"Local AI speed on Mac and DGX Spark racks","fit.html":"Which local AI models fit which hardware","runs.html":"Local model runs on the LLMeter coding suite","research.html":"Local AI build choices ranked by measured effect","techniques.html":"LLM techniques ranked by measured effect on speed and quality","jobs.html":"Trillion-dollar companies ranked by jobs per dollar of market value","finance.html":"AI finance: Anthropic S-1 compute spend and commitments","ipo.html":"Anthropic IPO: who holds the shares and when they can sell","economy.html":"AI economy: impact on GDP and software","sources.html":"Sources behind LLMeter: model cards, benchmarks and filings"}
 titles={
- "index.html":"LLMeter: best local AI model per tier for long coding tasks",
- "rack.html":"LLMeter: local AI speed in tokens per second on Mac and DGX Spark",
- "fit.html":"LLMeter: which local AI models fit your Mac or DGX Spark",
- "runs.html":"LLMeter: local LLM benchmark results on a MacBook Pro M5 Pro 64 GB",
- "research.html":"LLMeter: quantization, thinking and runtime, local LLM build choices ranked",
- "techniques.html":"LLMeter: LLM techniques ranked by effect on speed and quality",
- "jobs.html":"LLMeter: trillion-dollar companies, jobs per dollar of value and margins",
- "cloud.html":"LLMeter: AI model ranking by Intelligence Index, cloud and local",
- "cloud-rack.html":"LLMeter: AI scaling in datacenter racks, agents served and price",
- "horizon.html":"LLMeter Horizon: AI growth in expert work time, METR time horizons",
- "finance.html":"LLMeter: AI finance, Anthropic S-1 compute spend and commitments",
- "ipo.html":"LLMeter: Anthropic IPO, who can sell and when",
- "economy.html":"LLMeter: AI economy, impact on GDP and software"}
+ "index.html": "LLMeter: best local AI model per tier for coding",
+ "rack.html": "LLMeter: local AI speed in tokens per second",
+ "fit.html": "LLMeter: which local AI models fit your Mac or DGX",
+ "runs.html": "LLMeter: local LLM coding benchmark results",
+ "research.html": "LLMeter: local LLM build choices ranked by effect",
+ "techniques.html": "LLMeter: LLM techniques ranked by speed and quality",
+ "jobs.html": "LLMeter: trillion-dollar companies, jobs per $1B",
+ "cloud.html": "LLMeter: AI models ranked by Intelligence Index",
+ "cloud-rack.html": "LLMeter: AI datacenter racks, agents and price",
+ "horizon.html": "LLMeter: AI time horizons, METR task length",
+ "finance.html": "LLMeter: Anthropic S-1 compute spend and revenue",
+ "ipo.html": "LLMeter: Anthropic IPO, who can sell and when",
+ "economy.html": "LLMeter: AI economy, impact on GDP and software",
+ "sources.html": "LLMeter: sources and data behind every page"
+}
 descs={
- "index.html":"Local AI for coding: open-weights models grouped into intelligence tiers on long coding tasks, measured against Claude Sonnet 5.5, with the best local model in each tier and its size on disk.",
- "rack.html":"Local AI speed: generation in tokens per second of each tier's best local model on Mac Studio M5 Ultra, M5 Max, MacBook Pro M5 Pro, Mac Studio M1 Ultra and NVIDIA DGX Spark, against Claude Sonnet 5.5 in the cloud.",
- "fit.html":"Pick a tier and a model: memory needed at its maximum context, and which Mac and DGX Spark setups fit it, with tokens per second measured or estimated.",
- "research.html":"Local AI build choices ranked by measured effect: bits (4-bit or 8-bit quantization), QAT, dense or mixture of experts, model size, thinking, speculative decoding, prompt caching, harness and runtime, each with its source.",
- "techniques.html":"What makes LLMs faster and better, ranked by measured effect: speculative decoding, quantization, text diffusion, attention and caching for speed; reasoning training, agent harness, chain of thought and distillation for quality, each with its source.",
- "jobs.html":"The US companies worth over $1 trillion ranked by employees per $1 billion of market value, with revenue, profit margin and profit per employee, including Anthropic after its IPO, against Ford, GM and JPMorgan, and an estimate of what paying profit out as wages would change.",
- "cloud-rack.html":"AI scaling in the datacenter: racks and 8-GPU servers compared by memory, bandwidth, how many coding agents they can serve, tokens per second and price.",
- "horizon.html":"AI growth in expert work time: how long frontier models can work on their own, and how their success rate falls from 50% to 100% reliability as tasks get longer. METR time horizons.",
- "ipo.html":"Anthropic IPO: 980 million shares at $83, and the holder groups valued at the first-day close of $97.17, tiered by when their shares are free to sell, from now to November 2027.",
- "finance.html":"AI finance from public filings: Anthropic's S-1 of 2026-10-26 (revenue growth, compute spending and commitments).",
- "economy.html":"AI economy: what AI replacing office work would mean for US GDP, and the cost of running coding agents on GB300 racks."}
+ "index.html": "Best local AI model per tier for long coding tasks: open-weights models grouped by intelligence against Claude Sonnet 5.5, with size on disk. See the top pick.",
+ "rack.html": "Local AI speed in tokens per second for each tier's best model on Mac Studio M5 Ultra, M5 Max, MacBook Pro M5 Pro, M1 Ultra and DGX Spark. Compare the racks.",
+ "fit.html": "Pick a tier and model: see the memory needed at maximum context and which Mac and DGX Spark setups fit it, with tokens per second measured or estimated.",
+ "runs.html": "Local LLM coding benchmark results on a MacBook Pro M5 Pro 64 GB: score, speed and memory for each model run on the LLMeter long coding suite. See every run.",
+ "research.html": "Local AI build choices ranked by measured effect: quantization, QAT, dense or MoE, size, thinking, speculative decoding, caching and runtime, with sources.",
+ "techniques.html": "What makes LLMs faster and better, ranked by measured effect: speculative decoding, quantization, caching, reasoning, agent harness and distillation.",
+ "jobs.html": "US companies worth over $1 trillion ranked by employees per $1 billion of market value, with revenue, margin and profit per employee. See who employs the most.",
+ "cloud.html": "AI models ranked by Artificial Analysis Intelligence Index, cloud and local side by side, so you can compare frontier and open-weights models in one chart.",
+ "cloud-rack.html": "AI scaling in the datacenter: racks and 8-GPU servers compared by memory, bandwidth, coding agents served, tokens per second and price. See what a rack buys.",
+ "horizon.html": "How long frontier AI models can work on their own: METR time horizons and how success falls from 50% to 100% reliability as tasks get longer. Track the growth.",
+ "ipo.html": "Anthropic IPO: 980 million shares at $83, and holder groups tiered by when their shares can be sold, from now to November 2027. See the lock-up schedule.",
+ "finance.html": "AI finance from public filings: Anthropic's S-1 of 2026-10-26 with revenue growth, compute spending and commitments, charted and sourced. Read the numbers.",
+ "economy.html": "AI economy: what AI replacing office work would mean for US GDP, and what it costs to run coding agents on GB300 racks. Explore the estimates.",
+ "sources.html": "Every source behind LLMeter: model cards, benchmarks, leaderboards and filings, with the pages and datasets that use each one. Browse the source graph."
+}
 for k,v in descs.items(): pass
 for f,path in pages.items():
     p="docs/"+f; s=open(p).read()
@@ -65,8 +71,8 @@ for f,path in pages.items():
 '''%(BASE,BASE,BASE,BASE)
         tags+=ld
     else:
-        tags+='''  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":%s,"description":%s,"url":"%s","isPartOf":{"@type":"WebSite","name":"LLMeter","url":"%s"}}</script>
-'''%(__import__("json").dumps(title),__import__("json").dumps(html.unescape(desc)),url,BASE)
+        tags+='''  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":%s,"description":%s,"url":"%s","isPartOf":{"@type":"WebSite","name":"LLMeter","url":"%s"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LLMeter","item":"%s"},{"@type":"ListItem","position":2,"name":%s,"item":"%s"}]}}</script>
+'''%(__import__("json").dumps(title),__import__("json").dumps(html.unescape(desc)),url,BASE,BASE,__import__("json").dumps(re.sub(r"^LLMeter:? ?","",title).strip() or title),url)
     s=s.replace('  <script src="assets/theme.js"></script>','  <!-- seo:start -->\n'+tags+'  <!-- seo:end -->\n  <script src="assets/analytics.js" defer></script>\n  <script src="assets/theme.js"></script>',1)
     #'  <script src="assets/theme.js"></script>\n  <script src="assets/analytics.js" defer></script>',1)
     assert "analytics.js" in s,f
@@ -82,6 +88,11 @@ if True:
     open(p,"w").write(s)
 
 # sitemap + robots
-urls="".join(f"  <url><loc>{BASE}{p}</loc><lastmod>2026-11-19</lastmod></url>\n" for p in pages.values())
+import subprocess
+def lm(f):
+    r=subprocess.run(["git","log","-1","--format=%cs","--","docs/"+f],capture_output=True,text=True).stdout.strip()
+    return r or "2026-11-30"
+urls="".join(f"  <url><loc>{BASE}{p}</loc><lastmod>{lm(f)}</lastmod></url>\n" for f,p in pages.items())
 open("docs/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'</urlset>\n')
-open("docs/robots.txt","w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
+ai="".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","PerplexityBot","Google-Extended"])
+open("docs/robots.txt","w").write(f"User-agent: *\nAllow: /\n\n{ai}Sitemap: {BASE}sitemap.xml\n")
