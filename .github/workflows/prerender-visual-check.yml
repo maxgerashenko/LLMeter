@@ -1,0 +1,47 @@
+# Checks that pre-rendering does not change how any page looks: screenshots of every page and
+# tab (desktop and phone, light and dark) from the development site (docs/) and from the
+# pre-rendered production build are compared pixel by pixel. A difference fails the check, and
+# the two images and a diff image are attached to the run. Runs when pages, scripts or the
+# build change.
+name: Pre-render visual check
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'scripts/prerender.mjs'
+      - 'scripts/prerender-visual-check.mjs'
+      - 'scripts/build-prod.sh'
+      - '.github/workflows/prerender-visual-check.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prerender-visual-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the headless browser and the image diff tools
+        run: |
+          npm install --no-save --silent --prefix "$RUNNER_TEMP/pw" playwright@1.48.2 pixelmatch@5.3.0 pngjs@7.0.0
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium > /dev/null
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - run: ./scripts/sync-site-data.sh
+      - name: Build the production output (pre-rendered)
+        run: PRERENDER_VERIFY=1 ./scripts/build-prod.sh docs _prod "${{ github.sha }}"
+      - name: Compare the development site with the pre-rendered site
+        run: node scripts/prerender-visual-check.mjs docs _prod visual-report
+      - name: Add the result to the run summary
+        if: always()
+        run: test -f visual-report/report.md && cat visual-report/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-report
+          path: visual-report
+          retention-days: 14

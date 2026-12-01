@@ -19,7 +19,6 @@ from release_check_lib import SITE, Report, finish, load_pages, parse_args
 # Known open items: they warn instead of failing. Remove an entry once it is fixed;
 # the check then fails if it ever comes back. Keep the issue numbers up to date.
 KNOWN_OPEN = {
-    "data-in-html": "pages still say 'Loading data' in the HTML until the pre-render step lands (issue #111)",
     "keyword-plan-title": "keyword plan proposals (issues #112 and later) are not applied yet",
 }
 

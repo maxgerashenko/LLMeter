@@ -1,0 +1,261 @@
+date,model_id,runtime,runtime_version,thinking,parallel,context_tokens,task_id,tests_passed,tests_total,score,wall_seconds,prompt_tokens,output_tokens,gen_tok_per_s,prompt_tok_per_s,load_seconds,peak_mem_gb,end_reason,hardware,notes
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q01,0,12,0.0,30.0,397,501,16.7,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",no file block in answer
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q02,14,15,0.9286,54.7,891,907,16.6,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q03,18,18,1.0,87.5,995,1388,15.9,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q04,0,14,0.0,40.6,1271,621,15.3,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",no file block in answer
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q05,12,12,1.0,128.5,847,2063,16.1,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q06,71,76,0.9342,,887,1980,,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",wall time not valid: the Mac slept during this task
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q07,20,27,0.7407,135.3,661,2221,16.4,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q08,4,12,0.0,22.6,742,341,15.1,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q09,45,45,1.0,113.5,899,1769,15.6,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,TensorFold,1.2.9,off,1,209715,q10,0,45,0.0,253.0,922,4000,15.8,,14.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q01,12,12,1.0,253.4,437,4068,16.1,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q02,0,15,0.0,809.3,931,12000,14.8,,14.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q03,0,18,0.0,900.0,,7063,,,14.1,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q04,0,14,0.0,786.3,1311,12000,15.3,,14.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q05,12,12,1.0,426.9,887,6424,15.0,,14.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q06,0,76,0.0,792.9,927,12000,15.1,,14.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q07,0,27,0.0,783.1,701,12000,15.3,,14.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q08,0,12,0.0,793.2,782,12000,15.1,,14.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q09,0,45,0.0,789.8,939,12000,15.2,,14.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,TensorFold,1.2.9,on,1,209715,q10,0,45,0.0,797.5,962,12000,15.0,,14.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q01,9,12,0.5714,5.5,380,201,36.5,,10.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q02,15,15,1.0,24.4,855,1104,45.2,,10.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q03,2,18,0.0,17.9,969,795,44.4,,10.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q04,13,14,0.9091,28.5,1242,1297,45.5,,10.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q05,3,12,0.0,11.6,826,571,49.2,,10.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q06,0,76,0.0,60.1,868,4000,66.6,,10.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q07,0,27,0.0,53.8,653,3373,62.7,,10.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q08,3,12,0.0,6.4,725,268,41.9,,10.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q09,0,45,0.0,1.0,877,31,31.0,,10.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,off,4,209715,q10,7,45,0.1556,21.8,906,1292,59.3,,10.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q01,12,12,1.0,62.1,380,3057,49.2,,4.0,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q02,15,15,1.0,135.1,855,6650,49.2,,4.0,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q03,0,18,0.0,258.0,969,12000,46.5,,4.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q04,0,14,0.0,258.0,1242,12000,46.5,,4.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q05,0,12,0.0,102.1,826,4926,48.2,,4.0,,finished,"MacBook Pro M5 Pro, 64 GB",answer does not import: cannot import name 'line_price' from 'pricing'
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q06,0,76,0.0,283.7,868,12000,42.3,,4.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q07,0,27,0.0,287.0,653,12000,41.8,,4.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q08,0,12,0.0,272.7,725,12000,44.0,,4.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q09,0,45,0.0,272.7,877,12000,44.0,,4.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M01,TensorFold,1.2.9,on,4,209715,q10,0,45,0.0,185.1,906,12000,64.8,,4.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q01,9,12,0.5714,7.7,370,218,28.3,,3.9,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q02,12,15,0.7857,31.5,834,996,31.6,,3.9,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q03,18,18,1.0,24.6,933,787,32.0,,3.9,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q04,13,14,0.9091,37.1,1195,1185,31.9,,3.9,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q05,12,12,1.0,17.6,790,580,33.0,,3.9,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q06,0,76,0.0,85.1,858,3999,47.0,,3.9,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q07,1,27,0.037,51.1,640,1760,34.4,,3.9,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q08,9,12,0.625,9.8,710,322,32.9,,3.9,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q09,18,45,0.4,47.3,870,1703,36.0,,3.9,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M08,LM Studio,0.4.28+2,off,4,209715,q10,5,45,0.1111,49.5,892,1916,38.7,,3.9,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q01,0,12,0.0,900.1,,6425,,,5.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q02,0,15,0.0,900.3,,6458,,,5.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q03,0,18,0.0,900.0,,6444,,,5.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q04,0,14,0.0,900.1,,6474,,,5.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q05,12,12,1.0,273.2,887,2358,8.6,,5.0,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q06,0,76,0.0,900.1,,6450,,,5.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q07,0,27,0.0,900.1,,6559,,,5.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q08,0,12,0.0,900.1,,6614,,,5.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q09,0,45,0.0,900.1,,6987,,,5.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M02,LM Studio,0.4.28+2,on,4,209715,q10,0,45,0.0,887.2,962,11999,13.5,,5.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q01,3,12,0.0,265.8,367,3989,15.0,,6.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q02,15,15,1.0,147.5,831,2677,18.1,,6.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q03,18,18,1.0,471.1,926,6159,13.1,,6.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q04,10,14,0.6364,226.2,1183,3563,15.8,,6.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q05,12,12,1.0,482.4,765,5362,11.1,,6.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q06,0,76,0.0,900.1,,8819,,,6.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q07,0,27,0.0,900.0,,8703,,,6.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q08,5,12,0.125,310.3,707,3460,11.2,,6.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q09,0,45,0.0,656.9,866,11999,18.3,,6.3,,truncated,"MacBook Pro M5 Pro, 64 GB",second attempt, run with 2 requests in flight: the first attempt was interrupted when the model was unloaded by mistake
+2026-11-18,M09,LM Studio,0.4.28+2,on,4,162201,q10,0,45,0.0,656.9,889,11999,18.3,,6.3,,truncated,"MacBook Pro M5 Pro, 64 GB",second attempt, run with 2 requests in flight: the first attempt was interrupted when the model was unloaded by mistake
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q01,0,12,0.0,900.2,,5719,,,5.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q02,0,15,0.0,900.0,,5766,,,5.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q03,0,18,0.0,900.2,,5742,,,5.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q04,0,14,0.0,900.2,,5770,,,5.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q05,12,12,1.0,374.7,963,2602,6.9,,5.7,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q06,0,76,0.0,900.2,,6395,,,5.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q07,0,27,0.0,901.1,,6413,,,5.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q08,0,12,0.0,900.2,,6414,,,5.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q09,0,45,0.0,900.0,,7347,,,5.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,4,419430,q10,0,45,0.0,900.0,,9946,,,5.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q01,12,12,1.0,82.2,395,3904,47.5,,9.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q02,14,15,0.9286,146.4,889,6542,44.7,,9.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q03,18,18,1.0,160.9,993,6580,40.9,,9.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q04,14,14,1.0,189.1,1269,7557,40.0,,9.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q05,12,12,1.0,102.2,845,4016,39.3,,9.1,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q06,0,76,0.0,289.8,885,11999,41.4,,9.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q07,0,27,0.0,291.6,659,11999,41.1,,9.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q08,0,12,0.0,293.5,740,11999,40.9,,9.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q09,0,45,0.0,293.6,897,11999,40.9,,9.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M07,LM Studio,0.4.28+2,on,2,209715,q10,0,45,0.0,176.7,920,11999,67.9,,9.1,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q01,12,12,1.0,229.5,437,3970,17.3,,5.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q02,0,15,0.0,720.3,931,11999,16.7,,5.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q03,0,18,0.0,723.3,1035,11999,16.6,,5.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q04,0,14,0.0,722.5,1311,11999,16.6,,5.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q05,12,12,1.0,205.9,887,3496,17.0,,5.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q06,0,76,0.0,720.6,927,11999,16.7,,5.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q07,0,27,0.0,718.8,701,11999,16.7,,5.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q08,0,12,0.0,720.1,782,11999,16.7,,5.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q09,0,45,0.0,723.7,939,11999,16.6,,5.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M02,LM Studio,0.4.28+2,on,1,209715,q10,0,45,0.0,732.6,962,11999,16.4,,5.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q01,0,12,0.0,900.1,,11868,,,4.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q02,0,15,0.0,900.0,,11740,,,4.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q03,0,18,0.0,900.1,,11737,,,4.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q04,0,14,0.0,900.1,,11772,,,4.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q05,12,12,1.0,264.5,963,3643,13.8,,4.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q06,0,76,0.0,900.0,,11837,,,4.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q07,0,27,0.0,900.2,,11868,,,4.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q08,0,12,0.0,897.1,800,11999,13.4,,4.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q09,0,45,0.0,900.0,,11551,,,4.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M10,LM Studio,0.4.28+2,on,1,419430,q10,0,45,0.0,900.2,,11596,,,4.6,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q01,12,12,1.0,60.6,370,1635,27.0,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q02,15,15,1.0,46.4,834,1153,24.8,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q03,18,18,1.0,42.0,933,1049,25.0,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q04,14,14,1.0,44.1,1195,1101,25.0,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q05,12,12,1.0,22.3,790,676,30.3,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q06,44,76,0.5789,61.0,858,1944,31.9,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q07,12,27,0.4444,47.8,640,1525,31.9,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q08,9,12,0.625,93.3,710,3649,39.1,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q09,25,45,0.5556,68.4,870,2474,36.2,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-18,M11,LM Studio,0.4.28+2,off,4,14604,q10,0,45,0.0,80.9,892,3999,49.4,,,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q01,8,12,0.4286,65.9,368,2011,30.5,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q02,15,15,1.0,72.9,832,2197,30.1,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q03,0,18,0.0,577.8,927,11999,20.8,,,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q04,0,14,0.0,97.1,1184,2889,29.8,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q05,0,12,0.0,557.0,,10699,19.2,,,,error,"MacBook Pro M5 Pro, 64 GB",stream ended without a finish reason output_tokens counted from stream chunks
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q06,0,76,0.0,550.0,,10250,18.6,,,,error,"MacBook Pro M5 Pro, 64 GB",stream ended without a finish reason output_tokens counted from stream chunks
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q07,0,27,0.0,243.7,634,5171,21.2,,,,finished,"MacBook Pro M5 Pro, 64 GB","SyntaxError(""f-string: unmatched ']'"", ('/private/var/folders/sp/_6_c5qfd6cq1d9m5kc16nb500000gn/T/llmeter-task-31vlql9k/work/scheduler.py', 19, 66, '            raise ValueError(f""Duplicate task name:"
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q08,0,12,0.0,282.1,,4662,16.5,,,,error,"MacBook Pro M5 Pro, 64 GB",stream ended without a finish reason output_tokens counted from stream chunks
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q09,0,45,0.0,45.1,,727,16.1,,,,error,"MacBook Pro M5 Pro, 64 GB",stream ended without a finish reason output_tokens counted from stream chunks
+2026-11-24,M15,LM Studio,0.4.28+2,on,4,131072,q10,0,45,0.0,0.1,,,,,,,error,"MacBook Pro M5 Pro, 64 GB",stream ended without a finish reason
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q01,6,12,0.1429,3.3,370,246,74.5,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q02,12,15,0.7857,10.3,834,973,94.5,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q03,18,18,1.0,8.1,933,787,97.2,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q04,13,14,0.9091,12.5,1195,1191,95.3,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q05,12,12,1.0,6.1,790,580,95.1,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q06,35,76,0.4605,23.3,858,1876,80.5,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q07,2,27,0.0741,34.8,640,2955,84.9,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q08,9,12,0.625,3.9,710,335,85.9,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q09,37,45,0.8222,24.0,870,1846,76.9,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M08D,LM Studio,0.4.28+2,off,1,262144,q10,5,45,0.1111,57.4,892,3895,67.9,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q01,0,12,0.0,900.4,,4989,5.5,,,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q02,0,15,0.0,900.2,,4958,5.5,,,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q03,18,18,1.0,251.6,993,1484,5.9,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q04,14,14,1.0,449.8,1269,2955,6.6,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q05,12,12,1.0,607.2,845,4268,7.0,,,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q06,0,76,0.0,1079.5,,4069,3.8,,,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q07,0,27,0.0,972.6,,1812,1.9,,,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q08,0,12,0.0,933.6,,1737,1.9,,,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q09,0,45,0.0,930.9,,1817,2.0,,,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M16D,LM Studio,0.4.28+2,on,4,83456,q10,0,45,0.0,1339.8,,712,0.5,,,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q01,0,12,0.0,309.9,395,5274,17.0,,,,finished,"MacBook Pro M5 Pro, 64 GB",no file block in answer
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q02,0,15,0.0,341.9,889,6006,17.6,,,,finished,"MacBook Pro M5 Pro, 64 GB",no file block in answer
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q03,0,18,0.0,376.5,993,7595,20.2,,,,finished,"MacBook Pro M5 Pro, 64 GB",no file block in answer
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q04,0,14,0.0,414.4,1269,8144,19.7,,,,finished,"MacBook Pro M5 Pro, 64 GB",no file block in answer
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q05,0,12,0.0,198.0,845,3775,19.1,,,,finished,"MacBook Pro M5 Pro, 64 GB",no file block in answer
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q06,0,76,0.0,704.7,885,12000,17.0,,,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q07,0,27,0.0,738.2,659,12000,16.3,,,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q08,0,12,0.0,880.1,740,12000,13.6,,,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q09,0,45,0.0,791.6,897,12000,15.2,,,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M17D,LM Studio,0.4.28+2,on,4,262144,q10,0,45,0.0,434.8,920,12000,27.6,,,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q01,9,12,0.5714,7.7,370,199,25.8,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q02,12,15,0.7857,31.5,834,968,30.7,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q03,13,18,0.5455,25.5,933,778,30.5,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q04,14,14,1.0,38.5,1195,1191,30.9,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q05,12,12,1.0,16.9,790,561,33.2,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q06,2,76,0.0263,44.1,858,1399,31.7,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q07,6,27,0.2222,44.6,640,1441,32.3,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q08,9,12,0.625,11.2,710,355,31.7,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q09,28,45,0.6222,60.3,870,2787,46.2,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18,LM Studio,0.4.28+2,off,4,209715,q10,22,45,0.4889,39.0,892,1465,37.6,,7.4,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q01,9,12,0.5714,7.3,370,199,27.3,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q02,12,15,0.7857,30.8,834,962,31.2,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q03,13,18,0.5455,25.0,933,778,31.1,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q04,14,14,1.0,37.9,1195,1191,31.4,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q05,12,12,1.0,16.7,790,561,33.6,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q06,1,76,0.0132,53.9,858,1681,31.2,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q07,1,27,0.037,60.0,640,1925,32.1,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q08,9,12,0.625,11.7,710,370,31.6,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q09,42,45,0.9333,62.0,870,2516,40.6,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,4,209715,q10,7,45,0.1556,44.5,892,1465,32.9,,3.6,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q01,9,12,0.5714,2.6,370,202,77.7,,3.1,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q02,12,15,0.7857,12.1,834,986,81.5,,3.1,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q03,0,18,0.0,300.0,,55,0.2,,3.1,,timeout,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct; output_tokens counted from stream chunks
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q04,2,14,0.0,24.7,1195,1177,47.7,,3.1,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q05,12,12,1.0,6.9,790,561,81.3,,3.1,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q06,0,76,0.0,675.0,,904,1.3,,3.1,,timeout,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct; output_tokens counted from stream chunks
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q07,1,27,0.037,22.4,640,1772,79.1,,3.1,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q08,9,12,0.625,4.4,710,355,80.7,,3.1,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q09,0,45,0.0,981.3,,1374,1.4,,3.1,,timeout,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct; output_tokens counted from stream chunks
+2026-11-24,M18D,LM Studio,0.4.28+2,off,1,209715,q10,7,45,0.1556,23.3,892,1810,77.7,,3.1,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q01,3,12,0.0,25.7,370,1581,61.5,,19.9,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q02,15,15,1.0,54.8,834,2716,49.6,,19.9,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q03,18,18,1.0,38.7,933,1080,27.9,,19.9,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q04,14,14,1.0,79.7,1195,1334,16.7,,19.9,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q05,12,12,1.0,43.9,790,729,16.6,,19.9,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q06,37,76,0.4868,106.0,858,2164,20.4,,19.9,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q07,0,27,0.0,161.2,640,4000,24.8,,19.9,,truncated,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct; no answer file
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q08,9,12,0.625,54.7,710,1304,23.8,,19.9,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q09,0,45,0.0,162.0,870,3702,22.9,,19.9,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct; no file block in answer
+2026-11-24,M19D,LM Studio,0.4.28+2,off,1,14604,q10,0,45,0.0,192.0,892,4000,20.8,,19.9,,truncated,"MacBook Pro M5 Pro, 64 GB",draft qwen2.5-0.5b-instruct; no answer file
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q01,12,12,1.0,759.8,395,6811,9.0,,7.7,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q02,0,15,0.0,900.0,,7657,8.5,,7.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q03,18,18,1.0,237.8,993,2444,10.3,,7.7,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q04,0,14,0.0,900.0,,8101,9.0,,7.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q05,12,12,1.0,712.1,845,5633,7.9,,7.7,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q06,0,76,0.0,900.1,,7689,8.5,,7.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q07,0,27,0.0,900.0,,7343,8.2,,7.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q08,0,12,0.0,900.0,,7006,7.8,,7.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q09,0,45,0.0,900.1,,7816,8.7,,7.7,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M20,LM Studio,0.4.28+2,on,4,209715,q10,0,45,0.0,652.6,920,12000,18.4,,7.7,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q01,3,12,0.0,65.8,395,862,13.1,,6.0,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q02,0,15,0.0,900.1,,6104,6.8,,6.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q03,0,18,0.0,582.0,993,8949,15.4,,6.0,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q04,2,14,0.0,36.0,1269,1806,50.2,,6.0,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q05,12,12,1.0,100.4,845,5107,50.9,,6.0,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q06,0,76,0.0,241.7,885,11999,49.6,,6.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q07,0,27,0.0,1242.5,,7337,5.9,,6.0,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q08,0,12,0.0,474.8,740,11999,25.3,,6.0,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q09,5,45,0.1111,126.6,897,4312,34.1,,6.0,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M14,LM Studio,0.4.28+2,on,1,209715,q10,7,45,0.1556,215.6,920,2970,13.8,,6.0,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q01,0,12,0.0,1562.9,,808,0.5,,22.3,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q02,0,15,0.0,1041.0,,,,,22.3,,timeout,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q03,0,18,0.0,1014.0,,247,0.2,,22.3,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q04,0,14,0.0,900.2,,2370,2.6,,22.3,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q05,12,12,1.0,420.6,887,1922,4.6,,22.3,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q06,0,76,0.0,900.4,,3111,3.5,,22.3,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q07,0,27,0.0,900.4,,2658,3.0,,22.3,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q08,0,12,0.0,900.8,,2265,2.5,,22.3,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q09,0,45,0.0,1117.8,,2124,1.9,,22.3,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M21,LM Studio,0.4.28+2,on,1,209715,q10,0,45,0.0,1299.8,,38,0.0,,22.3,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q01,3,12,0.0,44.7,396,721,16.1,,5.3,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q02,0,15,0.0,952.0,,160,0.2,,5.3,,timeout,"MacBook Pro M5 Pro, 64 GB",output_tokens counted from stream chunks
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q03,2,18,0.0,511.3,994,1703,3.3,,5.3,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q04,14,14,1.0,256.6,1270,2303,9.0,,5.3,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q05,12,12,1.0,85.6,846,1306,15.3,,5.3,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q06,13,76,0.1711,165.3,886,2477,15.0,,5.3,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q07,6,27,0.2222,108.7,660,1630,15.0,,5.3,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q08,0,12,0.0,844.9,741,11999,14.2,,5.3,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q09,35,45,0.7778,158.1,898,2425,15.3,,5.3,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-24,M13,LM Studio,0.4.28+2,on,1,209715,q10,17,45,0.3778,121.5,921,1878,15.5,,5.3,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q01,6,12,0.1429,4.0,370,238,59.5,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q02,12,15,0.7857,16.2,834,1032,63.7,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q03,14,18,0.6364,11.7,933,779,66.6,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q04,13,14,0.9091,19.9,1195,1302,65.4,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q05,12,12,1.0,9.0,790,567,63.0,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q06,44,76,0.5789,34.9,858,1933,55.4,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q07,7,27,0.2593,30.9,640,1585,51.3,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q08,9,12,0.625,6.5,710,341,52.5,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q09,27,45,0.6,29.8,870,1521,51.0,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-25,M08D3,LM Studio,0.4.28+2,off,1,262144,q10,4,45,0.0889,75.7,892,3528,46.6,,,,finished,"MacBook Pro M5 Pro, 64 GB",draft mlx-community/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q01,9,12,0.5714,7.9,370,198,25.1,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q02,12,15,0.7857,32.3,834,995,30.8,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q03,13,18,0.5455,25.6,933,778,30.4,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q04,14,14,1.0,38.7,1195,1191,30.8,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q05,12,12,1.0,16.8,790,561,33.4,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q06,42,76,0.5526,50.0,858,1621,32.4,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q07,8,27,0.2963,39.2,640,1234,31.5,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q08,9,12,0.625,11.9,710,370,31.1,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q09,25,45,0.5556,54.5,870,2226,40.8,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q10,4,45,0.0889,43.4,892,1645,37.9,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
