@@ -57,11 +57,13 @@
 
     <section class="card" id="optout">
       <h2>Your analytics choice</h2>
-      <p>Analytics is <span class="privacy-status" id="analytics-status">on</span> for this browser.</p>
-      <p class="muted" id="analytics-reason"></p>
       <div class="privacy-toggle">
-        <button type="button" id="analytics-toggle">Turn analytics off</button>
+        <button type="button" class="switch" id="analytics-toggle" role="switch" aria-checked="true" aria-labelledby="switch-label">
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+        </button>
+        <span id="switch-label">Analytics: <strong class="privacy-status" id="analytics-status">on</strong></span>
       </div>
+      <p class="muted" id="analytics-reason"></p>
       <p class="muted">The choice is saved only in this browser (in local storage, under the key <code>llmeter-analytics-optout</code>). It stops the analytics script loading on the next page you open. Clearing your browser data removes the choice. Links with <code>?ga_off=1</code> or <code>?ga_on=1</code> on any page set or clear it too.</p>
     </section>
 
