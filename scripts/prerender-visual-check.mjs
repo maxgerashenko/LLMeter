@@ -92,7 +92,7 @@ for (const name of pages) for (const view of Object.keys(views)) for (const sche
       const A = PNG.sync.read(a[label]), B = PNG.sync.read(b[label]);
       if (A.width === B.width && A.height === B.height) {
         const D = new PNG({ width: A.width, height: A.height });
-        differing = pixelmatch(A.data, B.data, D.data, A.width, A.height, { threshold: 0.02, includeAA: true } // ignores colour steps of 1-2 out of 255 (anti-aliasing noise on very tall pages), nothing visible);
+        differing = pixelmatch(A.data, B.data, D.data, A.width, A.height, { threshold: 0.02, includeAA: true }); // ignores colour steps of 1-2 out of 255 (anti-aliasing noise on very tall pages)
         if (differing) writeFileSync(join(outDir, `${id}-diff.png`), PNG.sync.write(D));
       } else differing = Math.max(A.width * A.height, B.width * B.height);
     }
