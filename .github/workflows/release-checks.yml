@@ -1,0 +1,102 @@
+# Release checks: SEO, Legal and Security, as three separate checks.
+#
+# They run only on a release pull request (base branch "release", normally opened
+# from main), never on ordinary development pull requests into main. Each check
+# builds the production output exactly as the publish workflow does, runs one
+# script from scripts/ on it, and posts a short summary on the pull request.
+# The same scripts run locally:
+#   ./scripts/build-prod.sh docs _prod local && python3 scripts/check-seo.py _prod
+#
+# Check names for branch protection on "release": "SEO check", "Legal check", "Security check".
+# release-checks-selftest.yml calls this file when the checks themselves change.
+name: Release checks
+
+on:
+  pull_request:
+    branches: [release]
+    types: [opened, synchronize, reopened]
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: release-checks-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  seo:
+    name: SEO check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the headless browser for pre-rendering
+        run: |
+          npm install --no-save --silent --prefix "$RUNNER_TEMP/pw" playwright@1.48.2
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium > /dev/null
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Build the production output
+        run: |
+          ./scripts/sync-site-data.sh
+          ./scripts/build-prod.sh docs _prod "${{ github.sha }}"
+      - name: SEO check
+        run: python3 scripts/check-seo.py _prod --summary seo-summary.md
+      - name: Post the summary
+        if: always() && github.event.pull_request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f seo-summary.md ] || exit 0
+          cat seo-summary.md >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/post-check-comment.py "${{ github.repository }}" "${{ github.event.pull_request.number }}" seo-summary.md
+
+  legal:
+    name: Legal check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the headless browser for pre-rendering
+        run: |
+          npm install --no-save --silent --prefix "$RUNNER_TEMP/pw" playwright@1.48.2
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium > /dev/null
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Build the production output
+        run: |
+          ./scripts/sync-site-data.sh
+          ./scripts/build-prod.sh docs _prod "${{ github.sha }}"
+      - name: Legal check
+        run: python3 scripts/check-legal.py _prod --summary legal-summary.md
+      - name: Post the summary
+        if: always() && github.event.pull_request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f legal-summary.md ] || exit 0
+          cat legal-summary.md >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/post-check-comment.py "${{ github.repository }}" "${{ github.event.pull_request.number }}" legal-summary.md
+
+  security:
+    name: Security check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the headless browser for pre-rendering
+        run: |
+          npm install --no-save --silent --prefix "$RUNNER_TEMP/pw" playwright@1.48.2
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium > /dev/null
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Build the production output
+        run: |
+          ./scripts/sync-site-data.sh
+          ./scripts/build-prod.sh docs _prod "${{ github.sha }}"
+      - name: Security check
+        run: python3 scripts/check-security.py _prod --summary security-summary.md
+      - name: Post the summary
+        if: always() && github.event.pull_request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f security-summary.md ] || exit 0
+          cat security-summary.md >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/post-check-comment.py "${{ github.repository }}" "${{ github.event.pull_request.number }}" security-summary.md
