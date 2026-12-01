@@ -347,3 +347,4 @@ section[hidden] { display: none; }
 .switch[aria-checked="true"] .switch-knob { left: 25px; }
 .switch:focus-visible .switch-track { outline: 2px solid var(--accent); outline-offset: 3px; }
 .privacy-status { font-weight: 600; }
+.switch[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }

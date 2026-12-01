@@ -15,8 +15,10 @@
     status.textContent = (off || sig) ? "off" : "on";
     reason.textContent = sig ? "Your browser sends Do Not Track or Global Privacy Control, so analytics does not load." : "";
     btn.setAttribute("aria-checked", (off || sig) ? "false" : "true");
+    if (sig) btn.setAttribute("aria-disabled", "true"); else btn.removeAttribute("aria-disabled");
   }
   btn.addEventListener("click", function () {
+    if (signal()) return;
     try {
       if (flag()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, "1");
     } catch (e) { reason.textContent = "Your browser blocks local storage, so the choice cannot be saved. Use the other ways to opt out below."; return; }
