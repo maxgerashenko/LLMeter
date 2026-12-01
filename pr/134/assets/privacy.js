@@ -14,7 +14,7 @@
     var off = flag(), sig = signal();
     status.textContent = (off || sig) ? "off" : "on";
     reason.textContent = sig ? "Your browser sends Do Not Track or Global Privacy Control, so analytics does not load." : "";
-    btn.textContent = off ? "Turn analytics on" : "Turn analytics off";
+    btn.setAttribute("aria-checked", (off || sig) ? "false" : "true");
   }
   btn.addEventListener("click", function () {
     try {

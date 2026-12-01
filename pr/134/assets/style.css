@@ -340,6 +340,10 @@ section[hidden] { display: none; }
 .site-footer .footer-privacy { margin-top: 6px; font-size: 12px; }
 .site-footer .footer-privacy a { color: var(--muted); text-decoration: underline; }
 .privacy-toggle { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 4px; }
-.privacy-toggle button { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
-.privacy-toggle button:hover { opacity: .9; }
+.switch { padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
+.switch-track { display: inline-block; width: 52px; height: 30px; border-radius: 15px; background: var(--muted); position: relative; transition: background .15s; }
+.switch-knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .15s; }
+.switch[aria-checked="true"] .switch-track { background: var(--accent); }
+.switch[aria-checked="true"] .switch-knob { left: 25px; }
+.switch:focus-visible .switch-track { outline: 2px solid var(--accent); outline-offset: 3px; }
 .privacy-status { font-weight: 600; }
