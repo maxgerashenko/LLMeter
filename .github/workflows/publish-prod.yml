@@ -1,0 +1,158 @@
+# Publish the website to the pages-prod branch, which GitHub Pages serves at llmeter.fyi.
+#   - main is where development happens. Every push to main builds the production
+#     output (scripts/build-prod.sh) and commits it to the root of pages-prod.
+#   - Every open pull request from this repository is published under pr/<number>/
+#     on pages-prod, so its change can be opened like the real site. The push to main
+#     never touches pr/, and closing or merging a PR removes its folder.
+# Requires Settings > Pages > Source: "Deploy from a branch", branch pages-prod, folder / (root).
+# Pull requests use pull_request_target, so the workflow runs from main's version and
+# never runs code from the PR: it only copies the PR's docs/ folder as static files.
+name: Publish site to pages-prod
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, synchronize, reopened, closed]
+  pull_request:
+    paths: ['.github/workflows/publish-prod.yml', 'scripts/build-prod.sh']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# One publish at a time, because they all commit to the same branch.
+concurrency:
+  group: pages-prod
+  cancel-in-progress: false
+
+jobs:
+  # Dry run for changes to this workflow or the build script: builds the output and
+  # checks it, but publishes nothing.
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/sync-site-data.sh
+      - run: ./scripts/build-prod.sh docs _prod "${{ github.sha }}"
+      - name: Check the output
+        run: |
+          test -f _prod/index.html
+          test "$(cat _prod/CNAME)" = "llmeter.fyi"
+          test -f _prod/.nojekyll
+          grep -q "?v=${{ github.sha }}" _prod/index.html
+          echo "Production output looks right: $(find _prod -type f | wc -l) files"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prod-output
+          path: _prod
+
+  publish:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          path: src
+
+      - name: Check out pages-prod (create it on the first run)
+        run: |
+          if git -C src ls-remote --exit-code --heads origin pages-prod >/dev/null; then
+            git -C src fetch -q origin pages-prod
+            git -C src worktree add ../site FETCH_HEAD --detach
+            git -C site checkout -q -B pages-prod
+          else
+            git -C src worktree add --detach ../site
+            git -C site checkout -q --orphan pages-prod
+            git -C site rm -rfq .
+            find site -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+
+      # Production root, rebuilt from main. pr/ is kept, so previews survive.
+      - name: Update the production site from main
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          cd src
+          ./scripts/sync-site-data.sh
+          ./scripts/build-prod.sh docs ../_prod "${{ github.sha }}"
+          cd ..
+          find site -mindepth 1 -maxdepth 1 ! -name .git ! -name pr -exec rm -rf {} +
+          cp -r _prod/. site/
+
+      # One pull request's preview folder.
+      - name: Update the preview of this pull request
+        if: github.event_name == 'pull_request_target'
+        env:
+          N: ${{ github.event.pull_request.number }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          CLOSED: ${{ github.event.action == 'closed' }}
+        run: |
+          rm -rf "site/pr/$N"
+          if [ "$CLOSED" = "false" ] && [ "$SAME_REPO" = "true" ]; then
+            git -C src fetch -q origin "pull/$N/head:pr-$N"
+            rm -rf _prdocs && mkdir _prdocs
+            git -C src archive "pr-$N" docs | tar -x -C _prdocs --strip-components=1
+            ./src/scripts/build-prod.sh _prdocs "_prout" "${{ github.event.pull_request.head.sha }}"
+            mkdir -p "site/pr/$N"
+            cp -r _prout/. "site/pr/$N/"
+            rm -f "site/pr/$N/.nojekyll"
+          fi
+
+      # On a push to main, also drop preview folders of PRs that are no longer open.
+      - name: Remove previews of closed pull requests
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '.[].number')
+          for d in site/pr/*/; do
+            [ -d "$d" ] || continue
+            n=$(basename "$d")
+            echo "$open" | grep -qx "$n" || { rm -rf "$d"; echo "removed pr/$n"; }
+          done
+
+      - name: Commit and push to pages-prod
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing to publish"; exit 0; fi
+          git commit -q -m "Publish ${{ github.sha }}"
+          for i in 1 2 3; do
+            git push origin pages-prod && exit 0
+            git fetch -q origin pages-prod && git rebase origin/pages-prod
+          done
+          exit 1
+
+      - name: Comment with the live preview link
+        if: github.event_name == 'pull_request_target' && github.event.action != 'closed'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (pr.head.repo.full_name !== context.payload.repository.full_name) return;
+            const base = `https://llmeter.fyi/pr/${pr.number}`;
+            const marker = '<!-- llmeter-pr-preview -->';
+            const pages = ['index:Tiers (home)', 'fit:Fit', 'rack:Rack', 'runs:Runs', 'techniques:Research',
+              'horizon:Horizon', 'jobs:Jobs', 'economy:Economy', 'finance:Finance', 'ipo:Anthropic IPO', 'sources:Sources'];
+            const lines = [
+              marker,
+              `### Live preview for ${pr.head.sha.slice(0, 7)}`,
+              '',
+              ...pages.map(p => { const [f, t] = p.split(':'); return `- [${t}](${base}/${f}.html)`; }),
+              '',
+              `Served by GitHub Pages from the pages-prod branch under \`/pr/${pr.number}/\`; it updates with each push and goes away when the PR is closed. The live site is not changed.`,
+            ];
+            const body = lines.join('\n');
+            const { owner, repo: name } = context.repo;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo: name, issue_number: pr.number });
+            const old = comments.find(c => c.body && c.body.includes(marker));
+            if (old) await github.rest.issues.updateComment({ owner, repo: name, comment_id: old.id, body });
+            else await github.rest.issues.createComment({ owner, repo: name, issue_number: pr.number, body });
