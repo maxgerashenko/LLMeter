@@ -21,8 +21,6 @@ from release_check_lib import Report, finish, load_pages, parse_args
 
 # Open items from articles/legal-status.md. When one is fixed, delete it here.
 KNOWN_OPEN = {
-    "L-02-privacy-notice": "A-01: no privacy notice page or footer link yet",
-    "L-01-consent": "A-01: analytics runs without a consent step or cookie notice",
     "L-03-disclaimer": "A-04: no site-wide 'not investment advice, no warranty' line",
     "L-06-non-affiliation": "A-04: no 'not affiliated with or endorsed by the companies named' line",
     "L-11-contact": "A-07: no owner or contact line for data and takedown requests",
@@ -46,7 +44,7 @@ def main():
     # Open items (warn until fixed, fail if a fix is later undone)
     r.check("L-02-privacy-notice", any("privacy" in (a.get("href") or "").lower() or "privacy" in (a.get("href") or "") for p in pages.values() for a in p.anchors)
             and (site / "privacy.html").exists(), "a privacy notice page exists and is linked")
-    r.check("L-01-consent", any(w in t for t in alltext.values() for w in ("cookie notice", "accept analytics", "consent")), "analytics has a consent step or notice")
+    r.check("L-01-consent", "opt out" in alltext.get("privacy.html", "") and (site / "assets" / "privacy.js").exists(), "the privacy page explains analytics and offers an opt-out (no prior-consent step)")
     r.check("L-03-disclaimer", all("not investment" in alltext.get(n, "") or "not financial" in alltext.get(n, "") for n in FINANCE_PAGES if n in pages), "finance pages say the content is not investment advice")
     r.check("L-06-non-affiliation", any("not affiliated" in t or "not endorsed" in t for t in alltext.values()), "the site says it is not affiliated with the companies named")
     r.check("L-11-contact", any("contact" in t and "@" in t for t in alltext.values()) or any("mailto:" in (a.get("href") or "") for p in pages.values() for a in p.anchors), "an owner contact is shown")

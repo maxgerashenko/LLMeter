@@ -336,3 +336,10 @@ section[hidden] { display: none; }
   .basis-pick .basis-fixed { padding: 0 9px; }
   .basis-pick select { padding: 0 22px 0 9px; background-position: right 8px center; }
 }
+
+.site-footer .footer-privacy { margin-top: 6px; font-size: 12px; }
+.site-footer .footer-privacy a { color: var(--muted); text-decoration: underline; }
+.privacy-toggle { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 4px; }
+.privacy-toggle button { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.privacy-toggle button:hover { opacity: .9; }
+.privacy-status { font-weight: 600; }
