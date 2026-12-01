@@ -7,14 +7,13 @@
 # The same scripts run locally:
 #   ./scripts/build-prod.sh docs _prod local && python3 scripts/check-seo.py _prod
 #
-# Check names for branch protection on "release": "SEO check", "Legal check", "Security check".
-# release-checks-selftest.yml calls this file when the checks themselves change.
+# Check names for branch protection on "release": "checks / SEO check", "checks / Legal check",
+# "checks / Security check" (the "checks /" prefix comes from the calling job).
+# release-pr-checks.yml calls this file on every pull request into release, and
+# release-checks-selftest.yml calls it when the checks themselves change.
 name: Release checks
 
 on:
-  pull_request:
-    branches: [release]
-    types: [opened, synchronize, reopened]
   workflow_call:
 
 permissions:
