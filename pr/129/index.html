@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLMeter: best local AI model per tier for coding</title>
+  <meta name="description" content="Best local AI model per tier for long coding tasks: open-weights models grouped by intelligence against Claude Sonnet 5.5, with size on disk. See the top pick.">
+  <!-- seo:start -->
+  <link rel="canonical" href="https://llmeter.fyi/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LLMeter">
+  <meta property="og:title" content="LLMeter: best local AI model per tier for coding">
+  <meta property="og:description" content="Best local AI model per tier for long coding tasks: open-weights models grouped by intelligence against Claude Sonnet 5.5, with size on disk. See the top pick.">
+  <meta property="og:url" content="https://llmeter.fyi/">
+  <meta property="og:image" content="https://llmeter.fyi/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LLMeter: measuring LLM progress on long coding tasks">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLMeter: best local AI model per tier for coding">
+  <meta name="twitter:description" content="Best local AI model per tier for long coding tasks: open-weights models grouped by intelligence against Claude Sonnet 5.5, with size on disk. See the top pick.">
+  <meta name="twitter:image" content="https://llmeter.fyi/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://llmeter.fyi/#site","name":"LLMeter","url":"https://llmeter.fyi/","description":"Measuring LLM progress on long coding tasks, from public sources."},{"@type":"Dataset","name":"LLMeter long-coding tiers","description":"Open-weights and cloud LLMs scored on long coding tasks (average of Terminal-Bench and FrontierCode) as a share of Claude Sonnet 5.5, grouped into tiers.","url":"https://llmeter.fyi/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Max Gerashenko","url":"https://github.com/maxgerashenko"},"isBasedOn":"https://artificialanalysis.ai/","includedInDataCatalog":{"@type":"DataCatalog","name":"LLMeter","url":"https://llmeter.fyi/"}}]}</script>
+  <!-- seo:end -->
+  <script src="assets/analytics.js?v=7a48319aaa6fa0ba93752a7bbcc58e02329ea807" defer></script>
+  <script src="assets/theme.js?v=7a48319aaa6fa0ba93752a7bbcc58e02329ea807"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=7a48319aaa6fa0ba93752a7bbcc58e02329ea807">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>LLMeter</a>
+      <nav class="nav">
+        <a href="./" data-section="local">Local</a>
+        <a href="cloud.html" data-section="cloud">Cloud</a>
+        <a href="economy.html#gdp" data-section="economy">Economy</a>
+        <a href="finance.html#anthropic-s1" data-section="finance">Finance</a>
+        <a href="techniques.html#speed" data-section="research">Research</a>
+        <a href="sources.html" data-section="sources" class="nav-minor">Sources</a>
+      </nav>
+    </div>
+  </header>
+  <script src="assets/nav.js?v=7a48319aaa6fa0ba93752a7bbcc58e02329ea807"></script>
+
+  <main class="wrap">
+    <h1 class="sr-only">Best local AI model per tier for long coding tasks</h1>
+    <div class="top-gap"></div>
+
+    <div class="tabs tabs-in-menu" role="tablist" aria-label="Model type">
+      <button type="button" role="tab" id="tab-local" class="tab" aria-selected="true" aria-controls="panel-local">TOP</button>
+      <button type="button" role="tab" id="tab-all" class="tab" aria-selected="false" aria-controls="panel-all" tabindex="-1">All</button>
+    </div>
+
+    <section id="tiers" class="card" role="tabpanel" aria-labelledby="tab-local">
+      <div class="card-head">
+        <h2>Artificial Analysis Intelligence Index</h2>
+      </div>
+      <div id="tier-bars" class="tier-bars" role="img" aria-label="Bar chart of each tier leader's long-coding score as a share of Sonnet 5.5"></div>
+      <div class="table-scroll">
+        <table class="tier-table">
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col" class="score-col"><span class="th-long">Intelligence Index</span><span class="th-short" aria-hidden="true">Intel.</span></th>
+              <th scope="col">Best model</th>
+              <th scope="col" class="num params">Params (B)</th>
+              <th scope="col" class="num disk-col">Size on disk <span class="th-sub">(4-bit / full)</span></th>
+            </tr>
+          </thead>
+          <tbody id="tier-rows">
+            <tr><td colspan="5" class="muted">Loading data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        The <a href="https://artificialanalysis.ai/models">Intelligence Index</a> is a general index across all of Artificial Analysis's
+        evaluations, shown so every model is rated on one scale. The tiers follow the score chosen under "Tier by" in the menu (Coding Agent Index by default),
+        not this column: the Intelligence Index rates Nanbeige4.3-33B and Qwen3.8 27B almost equally, although Nanbeige is about twice as good on long coding tasks.
+      </p>
+    </section>
+
+    <section id="panel-all" class="card" role="tabpanel" aria-labelledby="tab-all" hidden>
+      <div class="card-head">
+        <h2>All models, share of Sonnet 5.5</h2>
+        <p class="muted">Every model in the data file as a percentage of Sonnet 5.5's own score. Choose which score defines the tier at the right of the menu. Dashed lines are the same tier edges for every choice. Open-weights models are coloured by tier; cloud-only models are grey.</p>
+      </div>
+      <p class="muted basis-note" id="basis-note" aria-live="polite"></p>
+      <div id="bars-all" class="bars" role="img" aria-label="Bar chart of each model's long-coding score as a share of Sonnet 5.5"></div>
+      <div class="legend" id="legend-all"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        Data from <a href="https://artificialanalysis.ai/">Artificial Analysis</a> and
+        <a href="https://github.com/alexgrankinukr-hash/llm-sizer-data">LLM Sizer data</a>, read <span data-read-date>2026-11-17</span>.
+        LLMeter is an independent project, <a href="https://github.com/maxgerashenko/LLMeter">source on GitHub</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/models.js?v=7a48319aaa6fa0ba93752a7bbcc58e02329ea807"></script>
+  <script src="assets/tiers.js?v=7a48319aaa6fa0ba93752a7bbcc58e02329ea807"></script>
+</body>
+</html>
