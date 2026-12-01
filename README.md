@@ -71,4 +71,4 @@ Ideas, data sources and corrections are welcome. Add new sources to `RESOURCES.m
 
 ### Previewing a pull request
 
-Every pull request runs the **PR preview** workflow (`.github/workflows/pr-preview.yml`). The **Deploy site to GitHub Pages** workflow (`.github/workflows/pages.yml`) publishes every open PR under `/pr/<number>/` on the Pages site and posts one comment on the PR with those live preview links. The PR preview workflow attaches desktop and phone screenshots of each page to the workflow run, and warns if `docs/data` was not synced from `data/`. The live site is only deployed from `main`.
+Every pull request runs the **PR preview** workflow (`.github/workflows/pr-preview.yml`). The **Publish site to pages-prod** workflow (`.github/workflows/publish-prod.yml`) builds the site into the `pages-prod` branch, which GitHub Pages serves at llmeter.fyi, publishes every open PR under `/pr/<number>/` there and posts one comment on the PR with those live preview links. The PR preview workflow attaches desktop and phone screenshots of each page to the workflow run, and warns if `docs/data` was not synced from `data/`. The live site is only published from `main`.

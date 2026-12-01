@@ -1,9 +1,9 @@
 # Preview the website in docs/ for every pull request, without touching the
-# live site. GitHub Pages serves main at the root (the live link for a PR is in pages.yml), so this does two things:
+# live site. GitHub Pages serves the pages-prod branch, so this does two things:
 #   1. Checks that docs/data/ matches data/ (run scripts/sync-site-data.sh if not).
 #   2. Takes desktop and phone screenshots of each page and attaches them,
 #      together with the whole site folder, to the workflow run.
-# The live preview link itself is posted by pages.yml (GitHub Pages, /pr/<number>/).
+# The live preview link itself is posted by publish-prod.yml (GitHub Pages, /pr/<number>/).
 name: PR preview
 
 on:
