@@ -12,7 +12,7 @@ feature branch --PR--> main (dev)  --release PR--> release --publish--> pages-pr
 1. Actions tab > **Create release branch** > Run workflow. This creates `release` at the current tip of main (production is already built from main, so nothing changes yet).
 2. Settings > Branches > Add branch protection rule, branch name pattern `release`:
    - tick **Require a pull request before merging**
-   - tick **Require status checks to pass before merging**, then search and add **SEO check**, **Legal check** and **Security check** (they appear after the first release PR has run them; run one first, or type the names)
+   - tick **Require status checks to pass before merging**, then search and add **checks / SEO check**, **checks / Legal check** and **checks / Security check** (they appear after the first release PR has run them; run one first, or type the names)
    - tick **Do not allow bypassing the settings** if you want it to apply to admins too
 3. Settings > Pages stays as it is: Deploy from a branch, `pages-prod`, `/ (root)`.
 4. Optional: on the rule for `main`, add **No AI attribution** as a required check (open item in `articles/security-status.md`). Do not add SEO, Legal or Security to main: they must not run on ordinary dev pull requests.

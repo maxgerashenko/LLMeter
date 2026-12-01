@@ -1,0 +1,20 @@
+# Runs the release checks (SEO, Legal, Security) on every pull request into "release".
+# The job is called "checks", so the required checks on "release" are named
+# "checks / SEO check", "checks / Legal check" and "checks / Security check".
+name: Release PR checks
+
+on:
+  pull_request:
+    branches: [release]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  checks:
+    uses: ./.github/workflows/release-checks.yml
+    permissions:
+      contents: read
+      pull-requests: write
