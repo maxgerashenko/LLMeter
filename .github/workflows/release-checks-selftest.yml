@@ -1,0 +1,28 @@
+# Dry run of the release checks when the checks themselves change. It runs on a pull
+# request only if that pull request edits the check scripts or workflows; ordinary
+# development pull requests never trigger it.
+name: Release checks self-test
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/check-seo.py'
+      - 'scripts/check-legal.py'
+      - 'scripts/check-security.py'
+      - 'scripts/release_check_lib.py'
+      - 'scripts/post-check-comment.py'
+      - '.github/workflows/release-checks.yml'
+      - '.github/workflows/release-checks-selftest.yml'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  checks:
+    # A release PR already runs release-checks.yml by itself.
+    if: github.base_ref != 'release'
+    uses: ./.github/workflows/release-checks.yml
+    permissions:
+      contents: read
+      pull-requests: write

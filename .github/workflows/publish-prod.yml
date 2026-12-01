@@ -1,6 +1,11 @@
 # Publish the website to the pages-prod branch, which GitHub Pages serves at llmeter.fyi.
-#   - main is where development happens. Every push to main builds the production
-#     output (scripts/build-prod.sh) and commits it to the root of pages-prod.
+#   - main is where development happens. Pushes to main change nothing in production.
+#   - Production is updated only when a release pull request (main -> release) is merged:
+#     the push to the release branch builds the production output (scripts/build-prod.sh),
+#     runs the SEO, Legal and Security scripts on it as a last gate, and commits it to
+#     the root of pages-prod. See RELEASING.md for the steps and for rollback.
+#   - To roll back without changing git, run this workflow by hand with the commit of an
+#     earlier release in the "ref" box.
 #   - Every open pull request from this repository is published under pr/<number>/
 #     on pages-prod, so its change can be opened like the real site. The push to main
 #     never touches pr/, and closing or merging a PR removes its folder.
@@ -11,12 +16,17 @@ name: Publish site to pages-prod
 
 on:
   push:
-    branches: [main]
+    branches: [release]
   pull_request_target:
     types: [opened, synchronize, reopened, closed]
   pull_request:
     paths: ['.github/workflows/publish-prod.yml', 'scripts/build-prod.sh']
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Commit or branch of the release branch to publish (default: release). Use an earlier commit to roll back.'
+        required: false
+        default: 'release'
 
 permissions:
   contents: write
@@ -57,7 +67,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          # Preview builds use the scripts of the pull request's base branch (reviewed code);
+          # production builds use the release branch, or the commit given to a manual run.
+          ref: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.base.ref || (inputs.ref || 'release') }}
           fetch-depth: 0
           path: src
 
@@ -74,13 +86,20 @@ jobs:
             find site -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           fi
 
-      # Production root, rebuilt from main. pr/ is kept, so previews survive.
-      - name: Update the production site from main
+      # Production root, rebuilt from the release branch. pr/ is kept, so previews survive.
+      - name: Update the production site from the release branch
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: |
           cd src
           ./scripts/sync-site-data.sh
-          ./scripts/build-prod.sh docs ../_prod "${{ github.sha }}"
+          ./scripts/build-prod.sh docs ../_prod "$(git rev-parse HEAD)"
+          # Last gate: the same scripts as the release PR checks. A failure stops the publish.
+          # Warnings (known open items) do not. Older releases may predate the scripts.
+          if [ -f scripts/check-seo.py ]; then
+            python3 scripts/check-seo.py ../_prod --repo .
+            python3 scripts/check-legal.py ../_prod --repo .
+            python3 scripts/check-security.py ../_prod --repo .
+          fi
           cd ..
           find site -mindepth 1 -maxdepth 1 ! -name .git ! -name pr -exec rm -rf {} +
           cp -r _prod/. site/
@@ -124,7 +143,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Nothing to publish"; exit 0; fi
-          git commit -q -m "Publish ${{ github.sha }}"
+          git commit -q -m "Publish $(git -C ../src rev-parse HEAD)"
           for i in 1 2 3; do
             git push origin pages-prod && exit 0
             git fetch -q origin pages-prod && git rebase origin/pages-prod
