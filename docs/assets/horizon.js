@@ -90,6 +90,7 @@
     rate.addEventListener("input", function () { drawBars(); updateMarker(); renderSel(); });
 
     var t = document.getElementById("hr-table");
+    t.textContent = ""; // a pre-rendered page already has the table: rebuild it, do not add to it
     t.appendChild(el("thead", {}, [el("tr", {}, ["Model", "Released", "50% horizon", "80% horizon", "At selected rate"].map(function (h, i) { return el("th", { scope: "col", "class": i > 1 ? "num" : "", text: h }); }))]));
     var tb = el("tbody");
     recent.forEach(function (m) {
@@ -106,6 +107,7 @@
     var ratios = recent.map(function (m) { return m.p50 / m.p80; });
     var rmin = Math.min.apply(null, ratios), rmax = Math.max.apply(null, ratios);
     var facts = document.getElementById("facts");
+    facts.textContent = "";
     [
       "METR's top entry is " + top.model + " (" + top.release_date + "): 50% horizon of " + fmtMin(top.p50) + " (about " + (top.p50 / 60 / 8).toFixed(1) + " working days of 8 hours), 80% horizon " + fmtMin(top.p80) + ". Its confidence range is wide (about 8 h to 55 h at 50%).",
       "The best model in this list that is not marked preview, " + o46.model + ", reaches " + fmtMin(o46.p50) + " at 50% and " + fmtMin(o46.p80) + " at 80%.",
@@ -132,6 +134,7 @@
     });
     s.appendChild(svg("text", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle", text: "Task length (expert human time, log scale)" }));
     var legend = document.getElementById("curve-legend");
+    legend.textContent = "";
     models.forEach(function (m, i) {
       var d = "";
       for (var j = 0; j <= 120; j++) {
@@ -145,9 +148,11 @@
     curveLine = svg("line", { x1: L, x2: W - R, y1: Y(pct()), y2: Y(pct()), "class": "rate-line" });
     curveLabel = svg("text", { x: W - R - 4, y: Y(pct()) - 4, "text-anchor": "end", "class": "rate-label", text: Math.round(pct() * 100) + "% success" });
     s.appendChild(curveLine); s.appendChild(curveLabel);
+    document.getElementById("curves").textContent = "";
     document.getElementById("curves").appendChild(s);
 
     var rt = document.getElementById("rel-table");
+    rt.textContent = "";
     rt.appendChild(el("thead", {}, [el("tr", {}, ["Model", "50% (METR)", "80% (METR)", "90% (derived)", "95% (derived)", "99% (derived)"].map(function (h, i) { return el("th", { scope: "col", "class": i ? "num" : "", text: h }); }))]));
     var rb = el("tbody");
     recent.forEach(function (m) {

@@ -61,6 +61,8 @@
 
   var items = SECTIONS[section];
   if (!items) return;
+  // On a pre-rendered page the second row is already in the HTML: build it again, do not add a second one.
+  [].forEach.call(header.querySelectorAll(".subnav"), function (old) { old.remove(); });
   var sub = document.createElement("div");
   sub.className = "subnav";
   var row = document.createElement("div");
