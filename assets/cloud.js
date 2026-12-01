@@ -82,6 +82,7 @@
     var host = document.getElementById("bars-ii");
     host.textContent = ""; host.appendChild(plot);
     var legend = document.getElementById("legend-ii");
+    legend.textContent = "";
     TIERS.forEach(function (t) { legend.appendChild(el("span", { class: "legend-item" }, [el("span", { class: "swatch tier-bg-" + t.id }), t.name])); });
     legend.appendChild(el("span", { class: "legend-item" }, [el("span", { class: "swatch bar-cloud" }), "Cloud"]));
     if (models[0] && models[0].read) document.getElementById("read-date").textContent = models[0].read;
