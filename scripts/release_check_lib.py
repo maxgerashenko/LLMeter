@@ -136,7 +136,9 @@ class Page(HTMLParser):
     def handle_data(self, data):
         cur = self._stack[-1] if self._stack else ""
         if cur == "title":
-            self.title += data
+            # Only the page title: SVG <title> tooltips in the body (charts) are not it.
+            if "head" in self._stack:
+                self.title += data
         elif cur == "script":
             if self._cur_script is not None:
                 self.jsonld[-1] += data
