@@ -164,7 +164,7 @@
       <p class="note">
         <strong>Estimated equivalent tier (striped badge).</strong> Some local models are not in the long-coding data, so they have no official tier. Each is placed by its best local suite score against the models that do have a tier:
         the tiered models' scores form a line (suite score to % of Sonnet 5.5), the untiered model is put on that line by straight-line interpolation between the two nearest tiered models (clamped to the nearest one outside their range), and the usual tier bands apply (Tier 4 from 75%, Tier 3 from 55%, Tier 2 from 40%, Tier 1 from 20%).
-        It is a rough guide, not a measurement: few models have both a tier and a run so far, and the estimate improves as more are run. Models not run yet stay at <em>No tier</em>.
+        It is a rough guide, not a measurement: few models have both a tier and a run so far, and the estimate improves as more are run. A model that was not run, or did not load, borrows the estimated tier of its closest related model, so no open model is left at <em>No tier</em>.
       </p>
     </section>
 
