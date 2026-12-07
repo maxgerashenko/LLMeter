@@ -259,3 +259,13 @@ date,model_id,runtime,runtime_version,thinking,parallel,context_tokens,task_id,t
 2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q08,9,12,0.625,11.9,710,370,31.1,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
 2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q09,25,45,0.5556,54.5,870,2226,40.8,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
 2026-11-29,M18D3,LM Studio,0.4.29+2,off,4,209715,q10,4,45,0.0889,43.4,892,1645,37.9,,23.3,,finished,"MacBook Pro M5 Pro, 64 GB",draft qwen/qwen2.5-3b-instruct
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q01,12,12,1.0,20.5,408,992,48.4,,10.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q02,15,15,1.0,53.7,902,3253,60.6,,10.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q03,18,18,1.0,37.4,1006,2255,60.3,,10.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q04,12,14,0.8182,34.1,1282,1993,58.4,,10.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q05,0,12,0.0,27.6,858,1677,60.8,,10.6,,finished,"MacBook Pro M5 Pro, 64 GB",
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q06,0,76,0.0,205.0,898,12000,58.5,,10.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q07,0,27,0.0,198.5,672,12000,60.5,,10.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q08,0,12,0.0,333.6,753,12000,36.0,,10.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q09,0,45,0.0,393.7,910,12000,30.5,,10.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
+2026-12-06,M25,LM Studio,0.4.29+2,on,1,838860,q10,0,45,0.0,350.2,933,12000,34.3,,10.6,,truncated,"MacBook Pro M5 Pro, 64 GB",no answer file
