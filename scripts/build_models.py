@@ -16,7 +16,7 @@ Tier rules (articles/long-coding-tiers-local-models.md, articles/local-estimated
   estimated  open model run locally but with no official score: its best suite score is placed between
              the two nearest official models with a local run (straight line), then the same bands
   cloud_only closed model: has a share but no tier
-  none       known model with neither (not run yet)
+  none       closed or unscored model that cannot be estimated (never an open model: see "never leave No tier" below)
 """
 import csv, glob, os, re, collections, sys
 
@@ -108,6 +108,24 @@ for o in out.values():
         b = band(p)
         o.update(pct_of_sonnet_5_5=f"{p:.2f}", tier_id=b[0], tier=b[1], tier_status="estimated",
                  anchor_below=lo[2] if lo else "", anchor_above=hi[2] if hi else "")
+
+# Rule: never leave an open model at "No tier". A model with no official score and no run of its own
+# (did not load, not run yet, setting-only row) gets the tier of its closest related model: the one whose
+# family key is a prefix of its own, or the other way round (longest shared key wins; a tie takes the
+# lower share). The row stays "estimated" and `source` names the model it was taken from.
+def sibling(o):
+    cands = [x for x in out.values() if x is not o and x["tier_id"] and x["tier_id"] != "max" and x["tier_status"] in ("official", "estimated")
+             and x["pct_of_sonnet_5_5"] != "" and (o["family"].startswith(x["family"]) or x["family"].startswith(o["family"]))]
+    return min(cands, key=lambda x: (-min(len(x["family"]), len(o["family"])), float(x["pct_of_sonnet_5_5"])), default=None)
+for o in out.values():
+    if o["tier_status"] == "none" and o["open_weights"] == "yes" and not o["tier_id"]:
+        sib = sibling(o)
+        if sib:
+            o.update(pct_of_sonnet_5_5=sib["pct_of_sonnet_5_5"], tier_id=sib["tier_id"], tier=sib["tier"], tier_status="estimated",
+                     source="same family as " + sib["name"])
+left = sorted(o["name"] for o in out.values() if o["tier_status"] == "none" and o["open_weights"] == "yes")
+if left:
+    sys.exit("open models without a tier (run them, or add a related model so a tier can be estimated): %s" % left)
 
 # Every model drawn on the Rack pages must be here with a tier (their tier comes from this file, not from the rack data).
 missing = sorted({r["model"] for r in speeds if not (out.get(r["model"]) or {}).get("tier_id")})
