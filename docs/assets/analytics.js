@@ -6,8 +6,13 @@
   var GA_MEASUREMENT_ID = "G-TTSZ1LC89F"; // e.g. "G-ABC123XYZ9"
 
   if (!/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID)) return;
-  // Respect browser privacy signals and a manual opt-out
-  // (run localStorage.setItem("llmeter-analytics-optout", "1") to opt out).
+  // Respect browser privacy signals and the visitor's opt-out. The opt-out is set on the privacy page
+  // (privacy.html), or with ?ga_off=1 on any page (?ga_on=1 clears it).
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get("ga_off") === "1") localStorage.setItem("llmeter-analytics-optout", "1");
+    else if (q.get("ga_on") === "1") localStorage.removeItem("llmeter-analytics-optout");
+  } catch (e) {}
   try {
     if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
     if (localStorage.getItem("llmeter-analytics-optout") === "1") return;

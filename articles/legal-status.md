@@ -32,8 +32,8 @@ There is no Critical finding. The main gap is that the site sends visitor data t
 
 | ID | Area | Finding | Sev | Lik | Score | Level |
 | --- | --- | --- | --- | --- | --- | --- |
-| L-01 | Privacy | Google Analytics 4 loads for everyone (except Do Not Track, Global Privacy Control or a manual flag) before any consent, with no cookie notice | 3 | 4 | 12 | High |
-| L-02 | Privacy | No privacy notice anywhere on the site (who collects data, what, why, Google as recipient, rights, contact) | 3 | 4 | 12 | High |
+| L-01 | Privacy | Google Analytics 4 loads for everyone (except Do Not Track, Global Privacy Control or the opt-out flag) before any consent. **Addressed 2026-12-01 in part:** privacy page with a visible opt-out; no prior-consent step or cookie banner | 3 | 4 | 12 → 6 | Medium (was High) |
+| L-02 | Privacy | No privacy notice anywhere on the site. **Addressed 2026-12-01:** `docs/privacy.html`, linked in every page footer. Owner contact email still a placeholder (see L-11, A-07) | 3 | 4 | 12 → 3 | Low (was High) |
 | L-03 | Finance | Finance, Jobs, IPO and Economy pages have no "not investment advice" or "no warranty" statement; estimates are labelled only in places | 4 | 2 | 8 | Medium |
 | L-04 | Third-party data | Data from StockAnalysis, Motley Fool, Yahoo and similar pages is copied into published CSV files; their terms on reuse were not checked | 3 | 3 | 9 | Medium |
 | L-05 | Third-party data | Artificial Analysis scores are republished (Cloud pages, `data/models.csv`); the terms and required attribution were not checked | 3 | 3 | 9 | Medium |
@@ -48,7 +48,7 @@ No finding scored Critical (16 or more). No finding needs outside counsel on its
 
 ### Details
 
-**L-01 and L-02, analytics and privacy notice (High).**
+**L-01 and L-02, analytics and privacy notice (addressed 2026-12-01; was High).** Update 2026-12-01: `docs/privacy.html` describes what Google Analytics collects, what is not collected, and how to opt out; it has a toggle that sets or clears the `llmeter-analytics-optout` flag, and `?ga_off=1` / `?ga_on=1` do the same on any page. Every page footer (and the 404 page, which now also loads analytics) links to it. Still open: no consent step or cookie banner, so EU/UK visitors are only covered by the opt-out and the Do Not Track / Global Privacy Control signals; a banner (or a cookieless setup) is advisable if significant EU or UK traffic is expected (see A-10). The points below describe the state before this change.
 - `docs/assets/analytics.js` loads Google Tag Manager and sends page views to GA4 (ID in the file) on every page. It skips loading only when the browser sends Do Not Track, when Global Privacy Control is on, or when `localStorage` holds `llmeter-analytics-optout=1`. A visitor can set the flag only by typing a console command; nothing on the site tells them how.
 - GA4 normally sets first-party cookies and shares data with Google. Under the EU ePrivacy rules and the GDPR (and the UK equivalents), analytics cookies generally need consent first, and the site must say what it does. Some US state laws (for example California) require a notice and an opt-out for sharing. Whether those laws apply to this site depends on where the owner and the visitors are, which is unknown.
 - The `?ga_off=1` opt-out (PR #99) was written and closed without merging on 2026-11-25 (see decision D-03). So the only opt-out is the console command.
@@ -84,8 +84,8 @@ No earlier decision on a privacy notice, cookie consent, a financial disclaimer,
 
 | ID | Action | Owner | Priority | Related |
 | --- | --- | --- | --- | --- |
-| A-01 | Decide whether to keep Google Analytics. If kept: add a short privacy notice page and link it in the footer; add a consent step or switch to a cookieless setup (for example no GA cookies, or a cookieless analytics tool) | Max (decision); an agent can then draft and build it | High | L-01, L-02 |
-| A-02 | Confirm the `?ga_off=1` decision. If an opt-out is wanted, reopen PR #99 or its branch and link the instructions from the privacy notice | Max | High | D-03, L-01 |
+| A-01 | **Done 2026-12-01 (notice and opt-out; consent step still open, see A-10).** Decide whether to keep Google Analytics. If kept: add a short privacy notice page and link it in the footer; add a consent step or switch to a cookieless setup (for example no GA cookies, or a cookieless analytics tool) | Max (decision); an agent can then draft and build it | High | L-01, L-02 |
+| A-02 | **Done 2026-12-01:** Max asked for a visible opt-out; the privacy page and `?ga_off=1` / `?ga_on=1` provide it (not PR #99's code). Confirm the `?ga_off=1` decision. If an opt-out is wanted, reopen PR #99 or its branch and link the instructions from the privacy notice | Max | High | D-03, L-01 |
 | A-03 | Check the GA4 property settings: Google Signals off, data retention at the minimum, data sharing settings reviewed, Google's data processing terms accepted, IP handling as expected | Max (only the account owner can see them) | High | L-01 |
 | A-04 | Add a site-wide footer line: information only, not investment, tax or legal advice, no warranty, estimates are estimates, not affiliated with or endorsed by the companies named | Max approves wording; an agent builds it (a site change, not made in this review) | Medium | L-03, L-06, L-10 |
 | A-05 | Read the terms of use of Artificial Analysis, StockAnalysis, The Motley Fool, Yahoo Finance, Stocktwits and the other sources in `RESOURCES.md`; record, per source, whether reuse of its figures is allowed and what attribution it asks for | Agent can fetch and summarise; Max or a lawyer judges the result | Medium | L-04, L-05 |
@@ -104,6 +104,7 @@ Run a new review after any of these: a new tracker, form, comment box, account o
 | Date | Review | Scope | Result |
 | --- | --- | --- | --- |
 | 2026-12-01 | 1 (first) | Privacy and analytics, third-party data and terms, names and trademarks, finance pages, repository, domain | 0 Critical, 2 High, 7 Medium, 2 Low findings; 8 decisions recorded; 10 open actions. No site pages changed |
+| 2026-12-01 | Update | Privacy notice and analytics opt-out added (`docs/privacy.html`, footer links, 404 analytics) | L-01 and L-02 addressed in part (notice and opt-out); A-01 and A-02 done; consent step and owner contact email still open |
 
 ## How to update this file
 
