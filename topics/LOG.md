@@ -2,3 +2,4 @@
 
 One line per run: date, pages checked, outcome (PR link or "nothing relevant").
 | 2026-11-29 | First run; checked s1, ipo, horizon, tiers, cloud | Anthropic S-1 (S-1/A Q3 figures added); other pages nothing clearly relevant | PR pending |
+| 2026-12-08 | horizon, ipo (tiers, cloud: nothing relevant found) | METR Q4 update rows and CFO Form 4 sale added to data; no page change | see PR |
