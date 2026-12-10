@@ -6,4 +6,4 @@
 **Watch:** a new METR release or model added, new METR methodology (v1.2 or later), new models measured.
 **Sources:** metr.org/time-horizons, metr.org blog, benchmark_results YAML.
 **Q4 2026 update (METR, 2026-11-20):** new method (TH1.1 + TH2 pooled, MCI). 50% horizons: GPT-6 Astra 40 h, Opus 5.5 39 h (wide CIs). Rows in `data/metr-q4-2026-capability-update.csv`; not on the page yet because the method differs from v1.1.
-**Last checked:** 2026-12-08
+**Last checked:** 2026-12-10
