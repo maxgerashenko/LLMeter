@@ -1,2 +1,5 @@
 insider,role,form,trade_date,filed_date,shares,avg_price_usd,proceeds_usd_m,note,source,read
 Krishna Rao,CFO,Form 4,2026-11-27,2026-12-01,830000,90.60,75.2,"Options exercised at $1.299 then sold in two batches (564,000 at $90.0016 and 266,000 at $91.8702); Rule 10b5-1 box unchecked. Secondary report; check the Form 4 on EDGAR.",https://www.webull.com/news/16024317678543872,2026-12-08
+Dario Amodei,Co-founder,Form 4,2026-11-20,2026-11-23,3378378,83.00,280.4,"Sold in the IPO as selling stockholder at the IPO price. Secondary report; check the Form 4 on EDGAR.",https://www.webull.com/news/15978861853172736,2026-12-11
+Daniela Amodei,Co-founder,Form 4,2026-11-20,2026-11-23,3378378,83.00,280.4,"Sold in the IPO as selling stockholder at the IPO price. Secondary report; check the Form 4 on EDGAR.",https://www.webull.com/news/15978861853172736,2026-12-11
+Other 5 co-founders,Co-founders,Form 4,2026-11-20,2026-11-23,3378378,83.00,280.4,"Per share (each). Report says the final prospectus lists all seven co-founders at 3,378,378 shares each; individual Form 4s not read. Secondary report.",https://www.webull.com/news/15978861853172736,2026-12-11
