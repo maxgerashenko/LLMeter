@@ -22,3 +22,9 @@
   .coord-table td { display: block; border: 0; padding: 2px 0; white-space: normal; }
   .coord-table td:first-child { font-weight: 600; }
 }
+.bars { margin: 10px 0; }
+.brow { display: grid; grid-template-columns: 170px 1fr 60px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.bt { height: 14px; background: color-mix(in srgb, var(--muted) 15%, transparent); border-radius: 3px; overflow: hidden; }
+.bb { display: block; height: 100%; background: #0d9488; border-radius: 3px; }
+.bv { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .brow { grid-template-columns: 1fr 56px; } .brow .bl { grid-column: 1 / -1; } .brow .bt { grid-column: 1; } }
