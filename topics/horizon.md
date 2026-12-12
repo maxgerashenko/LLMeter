@@ -7,3 +7,4 @@
 **Sources:** metr.org/time-horizons, metr.org blog, benchmark_results YAML.
 **Q4 2026 update (METR, 2026-11-20):** new method (TH1.1 + TH2 pooled, MCI). 50% horizons: GPT-6 Astra 40 h, Opus 5.5 39 h (wide CIs). Rows in `data/metr-q4-2026-capability-update.csv`; not on the page yet because the method differs from v1.1.
 **Last checked:** 2026-12-11
+**Open item (2026-12-04):** METR Q4 2026 update (https://metr.org/blog/2026-11-20-q4-2026-capability-update/) reports pooled TH1.1+TH2 p50 of about 40 h for GPT-6 Astra and 39 h for Opus 5.5 (p80 only in a figure). Different suite from v1.1, so not added to the CSV until METR publishes comparable p50 and p80 values.
