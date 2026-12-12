@@ -63,7 +63,8 @@
 
   var items = SECTIONS[section];
   // Story pages: a light, translucent strip fixed at the bottom with every story. It scrolls on its own, apart from the page.
-  [].forEach.call(document.querySelectorAll(".story-strip"), function (old) { old.remove(); });
+  var oldStrip = document.querySelector(".story-strip");
+  if (section !== "stories" && oldStrip) oldStrip.remove();
   if (section === "stories") {
     var strip = document.createElement("nav");
     strip.className = "story-strip";
@@ -82,7 +83,7 @@
       sc.appendChild(a);
     });
     strip.appendChild(sc);
-    document.body.appendChild(strip);
+    if (oldStrip) oldStrip.replaceWith(strip); else document.body.appendChild(strip);
     document.body.classList.add("has-story-strip");
   }
   if (!items) return;
