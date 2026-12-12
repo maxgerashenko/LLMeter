@@ -22,9 +22,11 @@
       ["Speed", "techniques.html#speed", "techniques"],
       ["Quality", "techniques.html#quality", "techniques"],
       ["Horizon", "horizon.html", "horizon"]
-    ]
+    ],
+    // One entry per story: [label, page, page id]. Each story is its own page; add new ones here.
+    stories: [["Coordination", "coordination.html", "coordination"]]
   };
-  var PAGE_SECTION = { index: "local", fit: "local", rack: "local", runs: "local", research: "local", horizon: "research", jobs: "economy", cloud: "cloud", "cloud-rack": "cloud", finance: "finance", ipo: "finance", economy: "economy", techniques: "research", sources: "sources", privacy: "privacy" };
+  var PAGE_SECTION = { index: "local", fit: "local", rack: "local", runs: "local", research: "local", horizon: "research", coordination: "stories", jobs: "economy", cloud: "cloud", "cloud-rack": "cloud", finance: "finance", ipo: "finance", economy: "economy", techniques: "research", sources: "sources", privacy: "privacy" };
 
   // Shared "Tier by" choice (Local > Top Tier / All Tier). Default: Coding Agent Index; remembered across pages.
   var BASES = [
@@ -60,6 +62,30 @@
   });
 
   var items = SECTIONS[section];
+  // Story pages: a light, translucent strip fixed at the bottom with every story. It scrolls on its own, apart from the page.
+  var oldStrip = document.querySelector(".story-strip");
+  if (section !== "stories" && oldStrip) oldStrip.remove();
+  if (section === "stories") {
+    var strip = document.createElement("nav");
+    strip.className = "story-strip";
+    strip.setAttribute("aria-label", "All stories");
+    var lab = document.createElement("span");
+    lab.className = "story-strip-label";
+    lab.textContent = "Stories";
+    strip.appendChild(lab);
+    var sc = document.createElement("div");
+    sc.className = "story-strip-scroll";
+    items.forEach(function (it) {
+      var a = document.createElement("a");
+      a.textContent = it[0];
+      a.href = it[1];
+      if (it[2] === page) a.setAttribute("aria-current", "page");
+      sc.appendChild(a);
+    });
+    strip.appendChild(sc);
+    if (oldStrip) oldStrip.replaceWith(strip); else header.after(strip);
+    document.body.classList.add("has-story-strip");
+  }
   if (!items) return;
   // On a pre-rendered page the second row is already in the HTML: build it again, do not add a second one.
   [].forEach.call(header.querySelectorAll(".subnav"), function (old) { old.remove(); });

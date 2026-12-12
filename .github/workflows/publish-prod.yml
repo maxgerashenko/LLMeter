@@ -174,7 +174,7 @@ jobs:
             const base = `https://llmeter.fyi/pr/${pr.number}`;
             const marker = '<!-- llmeter-pr-preview -->';
             const pages = ['index:Tiers (home)', 'fit:Fit', 'rack:Rack', 'runs:Runs', 'techniques:Research',
-              'horizon:Horizon', 'jobs:Jobs', 'economy:Economy', 'finance:Finance', 'ipo:Anthropic IPO', 'sources:Sources'];
+              'horizon:Horizon', 'coordination:Coordination', 'jobs:Jobs', 'economy:Economy', 'finance:Finance', 'ipo:Anthropic IPO', 'sources:Sources'];
             const lines = [
               marker,
               `### Live preview for ${pr.head.sha.slice(0, 7)}`,
