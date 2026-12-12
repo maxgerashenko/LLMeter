@@ -83,7 +83,7 @@
       sc.appendChild(a);
     });
     strip.appendChild(sc);
-    if (oldStrip) oldStrip.replaceWith(strip); else document.body.appendChild(strip);
+    if (oldStrip) oldStrip.replaceWith(strip); else header.after(strip);
     document.body.classList.add("has-story-strip");
   }
   if (!items) return;
