@@ -310,8 +310,9 @@ section[hidden] { display: none; }
 .tabs-in-menu { display: none; }
 @media (max-width: 640px) { .nav { gap: 16px; font-size: 14px; } .nav .nav-minor { margin-left: 0; } }
 @media (max-width: 440px) {
-  .nav { justify-content: flex-start; gap: 18px; font-size: 14px; }
-  .nav .nav-minor { margin-left: auto; }
+  .nav { justify-content: flex-start; flex-wrap: wrap; gap: 4px 12px; font-size: 13.5px; }
+  .nav .nav-minor { margin-left: auto; font-size: 12px; }
+  .site-header .nav { width: 100%; }
   .subnav-inner a { padding: 8px 12px; font-size: 13.5px; }
   .subnav-inner a:first-child { margin-left: -12px; }
 }
@@ -348,3 +349,13 @@ section[hidden] { display: none; }
 .switch:focus-visible .switch-track { outline: 2px solid var(--accent); outline-offset: 3px; }
 .privacy-status { font-weight: 600; }
 .switch[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+
+/* Stories: translucent strip with every story, fixed at the bottom, scrolls sideways on its own */
+.has-story-strip { padding-bottom: 72px; }
+.story-strip { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); padding: 6px 8px 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--bg, #fff) 70%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 4px 16px rgba(0, 0, 0, .12); font-size: 13.5px; }
+.story-strip-label { flex: none; color: var(--muted); font-weight: 600; }
+.story-strip-scroll { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.story-strip-scroll::-webkit-scrollbar { display: none; }
+.story-strip-scroll a { flex: none; padding: 5px 12px; border-radius: 999px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.story-strip-scroll a:hover { color: var(--text); text-decoration: none; }
+.story-strip-scroll a[aria-current="page"] { color: var(--text); background: color-mix(in srgb, var(--accent) 16%, transparent); }
