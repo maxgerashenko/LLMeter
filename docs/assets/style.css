@@ -359,3 +359,12 @@ section[hidden] { display: none; }
 .story-strip-scroll a { flex: none; padding: 5px 12px; border-radius: 999px; color: var(--muted); font-weight: 600; white-space: nowrap; }
 .story-strip-scroll a:hover { color: var(--text); text-decoration: none; }
 .story-strip-scroll a[aria-current="page"] { color: var(--text); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+/* Wide screens: the stories list becomes a translucent contents panel on the right, with its own scroll */
+@media (min-width: 1300px) {
+  .has-story-strip { padding-bottom: 0; }
+  .story-strip { left: auto; right: 16px; top: 120px; bottom: auto; transform: none; flex-direction: column; align-items: stretch; gap: 6px; width: 190px; max-width: 190px; max-height: calc(100vh - 160px); padding: 12px 8px 8px; border-radius: 14px; }
+  .story-strip-label { padding: 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .story-strip-scroll { flex-direction: column; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
+  .story-strip-scroll a { white-space: normal; border-radius: 8px; }
+}
