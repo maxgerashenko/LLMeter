@@ -28,7 +28,7 @@ Machine-readable: the rows of `data/models.csv` with `tier_status` = `estimated`
 2. **Anchors.** Models that already have an official tier and a run are anchors: each is one point (suite score, % of Sonnet 5.5 on long coding tasks).
 3. **Interpolation.** An untiered model is placed on that line by straight-line interpolation between the two anchors with the nearest scores below and above it. Outside the anchors' score range it takes the nearest anchor's value.
 4. **Bands.** The usual tier bands apply: Tier 4 from 75%, Tier 3 from 55%, Tier 2 from 40%, Tier 1 from 20%, Tier 0 below 20%.
-5. Models not run yet get no estimate and stay "No tier".
+5. **Never "No tier" for an open model.** A model with no official score and no run of its own (it did not load, has not been run yet, or is another build of a model that was run) takes the tier of its closest related model: the one whose family name is a prefix of its own, or the other way round, with the longest shared name winning and a tie going to the lower share. It stays an estimate (striped badge), and `source` in `models.csv` names the model it was taken from. If no related model exists, `scripts/build_models.py` stops with an error, so someone runs the model or adds a related one. Closed models stay without a tier by design.
 
 The logic lives only in `scripts/build_models.py`; every page reads the result from `data/models.csv`.
 
