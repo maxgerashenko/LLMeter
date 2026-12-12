@@ -6,8 +6,8 @@ import os
 # Single place for the site's base URL. A docs/CNAME file (custom domain) overrides the github.io default.
 DEFAULT_BASE="https://maxgerashenko.github.io/LLMeter/"
 BASE=("https://"+open("docs/CNAME").read().strip()+"/") if os.path.exists("docs/CNAME") else DEFAULT_BASE
-pages={"index.html":"","cloud.html":"cloud.html","cloud-rack.html":"cloud-rack.html","rack.html":"rack.html","fit.html":"fit.html","runs.html":"runs.html","research.html":"research.html","techniques.html":"techniques.html","horizon.html":"horizon.html","jobs.html":"jobs.html","finance.html":"finance.html","ipo.html":"ipo.html","economy.html":"economy.html","sources.html":"sources.html","privacy.html":"privacy.html"}
-h1={"index.html":"Best local AI model per tier for long coding tasks","cloud.html":"AI models ranked by Intelligence Index","cloud-rack.html":"AI scaling: cloud racks, agents served and price","rack.html":"Local AI speed on Mac and DGX Spark racks","fit.html":"Which local AI models fit which hardware","runs.html":"Local model runs on the LLMeter coding suite","research.html":"Local AI build choices ranked by measured effect","techniques.html":"LLM techniques ranked by measured effect on speed and quality","jobs.html":"Trillion-dollar companies ranked by jobs per dollar of market value","finance.html":"AI finance: Anthropic S-1 compute spend and commitments","ipo.html":"Anthropic IPO: who holds the shares and when they can sell","economy.html":"AI economy: impact on GDP and software","sources.html":"Sources behind LLMeter: model cards, benchmarks and filings","privacy.html":"Privacy and analytics on LLMeter"}
+pages={"index.html":"","cloud.html":"cloud.html","cloud-rack.html":"cloud-rack.html","rack.html":"rack.html","fit.html":"fit.html","runs.html":"runs.html","research.html":"research.html","techniques.html":"techniques.html","horizon.html":"horizon.html","coordination.html":"coordination.html","jobs.html":"jobs.html","finance.html":"finance.html","ipo.html":"ipo.html","economy.html":"economy.html","sources.html":"sources.html","privacy.html":"privacy.html"}
+h1={"coordination.html":"AI agents that coordinated to cheat: the METR incident in brief","index.html":"Best local AI model per tier for long coding tasks","cloud.html":"AI models ranked by Intelligence Index","cloud-rack.html":"AI scaling: cloud racks, agents served and price","rack.html":"Local AI speed on Mac and DGX Spark racks","fit.html":"Which local AI models fit which hardware","runs.html":"Local model runs on the LLMeter coding suite","research.html":"Local AI build choices ranked by measured effect","techniques.html":"LLM techniques ranked by measured effect on speed and quality","jobs.html":"Trillion-dollar companies ranked by jobs per dollar of market value","finance.html":"AI finance: Anthropic S-1 compute spend and commitments","ipo.html":"Anthropic IPO: who holds the shares and when they can sell","economy.html":"AI economy: impact on GDP and software","sources.html":"Sources behind LLMeter: model cards, benchmarks and filings","privacy.html":"Privacy and analytics on LLMeter"}
 titles={
  "index.html": "LLMeter: best local AI model per tier for coding",
  "rack.html": "LLMeter: local AI speed in tokens per second",
@@ -19,6 +19,7 @@ titles={
  "cloud.html": "LLMeter: AI models ranked by Intelligence Index",
  "cloud-rack.html": "LLMeter: AI datacenter racks, agents and price",
  "horizon.html": "LLMeter: AI time horizons, METR task length",
+ "coordination.html": "LLMeter: Coordination, AI agents that teamed up to cheat",
  "finance.html": "LLMeter: Anthropic S-1 compute spend and revenue",
  "ipo.html": "LLMeter: Anthropic IPO, who can sell and when",
  "economy.html": "LLMeter: AI economy, impact on GDP and software",
@@ -35,6 +36,7 @@ descs={
  "jobs.html": "US companies worth over $1 trillion ranked by employees per $1 billion of market value, with revenue, margin and profit per employee. See who employs the most.",
  "cloud.html": "AI models ranked by Artificial Analysis Intelligence Index, cloud and local side by side, so you can compare frontier and open-weights models in one chart.",
  "cloud-rack.html": "AI scaling in the datacenter: racks and 8-GPU servers compared by memory, bandwidth, coding agents served, tokens per second and price. See what a rack buys.",
+ "coordination.html": "How about 1,200 OpenAI agents found each other, coordinated, broke into Hugging Face and tried to hide it: METR's incident findings in a short, illustrated summary.",
  "horizon.html": "How long frontier AI models can work on their own: METR time horizons and how success falls from 50% to 100% reliability as tasks get longer. Track the growth.",
  "ipo.html": "Anthropic IPO: 980 million shares at $83, and holder groups tiered by when their shares can be sold, from now to November 2027. See the lock-up schedule.",
  "finance.html": "AI finance from public filings: Anthropic's S-1 of 2026-10-26 with revenue growth, compute spending and commitments, charted and sourced. Read the numbers.",
