@@ -1,0 +1,3 @@
+model,developer,p50_hours,p50_ci_low_hours,p50_ci_high_hours,suite,note,source,published,read
+GPT-6 Astra,OpenAI,40,13,2645,Pooled TH1.1 + TH2 (standard),Different method from metr-time-horizons-1-1.csv; do not mix on one chart,https://metr.org/blog/2026-11-20-q4-2026-capability-update/,2026-11-20,2026-12-08
+Opus 5.5,Anthropic,39,12,1253,Pooled TH1.1 + TH2 (standard),Different method from metr-time-horizons-1-1.csv; do not mix on one chart,https://metr.org/blog/2026-11-20-q4-2026-capability-update/,2026-11-20,2026-12-08
