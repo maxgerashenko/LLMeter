@@ -15,6 +15,7 @@ Ideas that came out of a run and are not built yet. Remove a row when it is buil
 
 | Date | Pages checked | Found | Changed | PR |
 | --- | --- | --- | --- | --- |
+| 2026-12-30 | ipo, horizon, tiers, cloud | DeepSeek V4.1 Flash 1214 (open weights, MIT, Coding Agent Index 49 per press) and new Jan 5 lock-up coverage; nothing verifiable on a primary page | Nothing (dropped) | none |
 | 2026-12-17 | ipo, horizon, tiers | Anthropic lock-up release schedule (press); Dec 15 first big release, ANT $129.22 | Data file and brief only | see PR |
 | 2026-12-08 | horizon, ipo, tiers, cloud | METR Q4 update (new method, GPT-6 Astra, Opus 5.5); Anthropic CFO Form 4 sale | Data files and briefs only | [#140](https://github.com/maxgerashenko/LLMeter/pull/140) (merged) |
 | 2026-11-29 | s1, ipo, horizon, tiers, cloud | Anthropic S-1/A with Q3 2026 figures | S-1 data and brief | first run; PR link not recorded |
