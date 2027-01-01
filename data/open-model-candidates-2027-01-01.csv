@@ -1,0 +1,3 @@
+model,developer,release_date,open_weights,license,total_params_b,aa_coding_agent_index,index_version,previous_score,note,source,read
+DeepSeek V4.1 Flash 1214,DeepSeek,2026-12-14,yes,MIT,552,49,not stated,37 (V4.1 Flash 1017 in site data: 36.8),Ties Kimi K3.1 Pro (48.6 in site data) on the index; Terminal-Bench 4.0 and FrontierCode 2.0 not read so no long-coding score or tier yet,https://cryptobriefing.com/deepseek-v4-1-flash-coding-agent-index/,2027-01-01
+Muse Glimmer 1.5,Meta,2026-12-18,yes,Apache 2.0,,36,not stated,,Reported as the smallest open-weight model on the index; size and other scores not read,https://cryptobriefing.com/meta-muse-glimmer-coding-agent-index/,2027-01-01
